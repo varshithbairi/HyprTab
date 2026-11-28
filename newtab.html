@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Tab</title>
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Layers -->
+  <div id="wallpaper-layer" class="wallpaper-layer" aria-hidden="true"></div>
+  <div class="ambient-orbs" aria-hidden="true"></div>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-badge">
+        <svg class="brand-logo" viewBox="0 0 100 100" aria-hidden="true">
+          <rect x="0" y="0" width="27" height="100" rx="7"/>
+          <rect x="32" y="38" width="36" height="24" rx="6" opacity="0.72"/>
+          <rect x="73" y="0" width="27" height="62" rx="7"/>
+          <rect x="73" y="68" width="27" height="32" rx="7" opacity="0.55"/>
+        </svg>
+        <span class="brand-name">HyprTab</span>
+      </div>
+      <span id="topbar-greeting" class="topbar-greeting">Welcome back</span>
+    </div>
+
+    <div class="topbar-right">
+      <div id="theme-dropdown-wrap" class="theme-dropdown-wrap">
+        <button id="btn-themes" class="btn-glass" type="button" aria-haspopup="true" aria-expanded="false">
+          <span id="active-theme-swatch" class="swatch"></span>
+          <span>Themes</span>
+          <span class="chevron-down">▾</span>
+        </button>
+        <div id="theme-dropdown-menu" class="theme-dropdown-menu hidden" role="menu"></div>
+      </div>
+
+      <button id="btn-customize" class="btn-glass" type="button" title="Edit layout, widgets and appearance">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+          <path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/>
+        </svg>
+        <span>Edit</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Customize Banner (visible in Customize Mode) -->
+  <div id="customize-banner" class="customize-banner hidden">
+    <div id="customize-hint" class="customize-banner-text">
+      <strong>Snap</strong> — Widgets fill the screen and resize together. Drag <strong>⋮⋮</strong> onto another widget to swap them.
+    </div>
+    <div class="customize-banner-actions">
+      <button id="btn-toggle-dwindle" class="btn-mode-pill active" type="button" title="Switch to Free layout">
+        <span class="mode-dot"></span>
+        <span id="dwindle-mode-label">Layout: Snap</span>
+      </button>
+      <button id="btn-toggle-widgets-panel" class="btn-ghost-sm" type="button">Widgets ▾</button>
+      <button id="btn-toggle-appearance-panel" class="btn-ghost-sm" type="button">Appearance ▾</button>
+      <button id="btn-toggle-layouts-panel" class="btn-ghost-sm" type="button" title="Save, load or restore layouts">Layouts ▾</button>
+      <button id="btn-done-customize" class="btn-accent-sm" type="button">Done</button>
+    </div>
+  </div>
+
+  <!-- Workspace Shell -->
+  <div class="workspace-shell">
+    <!-- Unified Dynamic Tiling / Free Canvas Stage (Customize controls injected lazily) -->
+    <main id="dashboard-grid" class="dashboard-stage mode-dwindle">
+      <div id="drop-preview" class="drop-preview hidden"></div>
+      <div id="snap-guide-x" class="snap-guide snap-guide-x hidden"></div>
+      <div id="snap-guide-y" class="snap-guide snap-guide-y hidden"></div>
+
+      <!-- 0. Bookmarks Strip Widget -->
+      <section class="widget-card bookmarks-strip-card" data-widget-id="bookmarks">
+        <div id="bm-strip" class="bm-strip">
+          <div class="muted-text">Loading bookmarks...</div>
+        </div>
+      </section>
+
+      <!-- 1. Clock & Date Widget -->
+      <section class="widget-card clock-card" data-widget-id="clock">
+        <div class="widget-header">
+          <div class="widget-title">
+            <span class="title-icon">◷</span> Clock
+          </div>
+          <div class="widget-actions">
+            <button id="btn-clock-format" class="pill-btn" type="button" title="Toggle 12h / 24h">24H</button>
+          </div>
+        </div>
+        <div class="widget-body clock-body">
+          <div class="clock-time-row">
+            <div id="clock-time" class="clock-time">00:00</div>
+            <div id="clock-seconds-ring" class="clock-seconds-ring">
+              <svg viewBox="0 0 44 44">
+                <circle class="ring-bg" cx="22" cy="22" r="18"></circle>
+                <circle id="clock-sec-arc" class="ring-fg" cx="22" cy="22" r="18"></circle>
+              </svg>
+              <span id="clock-seconds" class="clock-seconds">00</span>
+            </div>
+          </div>
+          <div id="clock-date" class="clock-date">Loading date...</div>
+          <div class="clock-meta-row">
+            <span id="clock-ampm" class="meta-pill">AM</span>
+            <span id="clock-tz" class="meta-pill">Local</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. System Telemetry Widget -->
+      <section class="widget-card telemetry-card" data-widget-id="telemetry">
+        <div class="widget-header">
+          <div class="widget-title">
+            <span class="title-icon">◈</span> System
+          </div>
+          <div class="widget-actions">
+            <span id="telemetry-model" class="meta-tag">Scanning...</span>
+            <span class="live-dot" title="Live polling"></span>
+          </div>
+        </div>
+        <div class="widget-body telemetry-body">
+          <div class="telemetry-vitals">
+            <div class="gauge-card gauge-card-cpu">
+              <div class="radial-wrap">
+                <svg viewBox="0 0 100 100" class="radial-svg">
+                  <circle class="radial-track" cx="50" cy="50" r="44"></circle>
+                  <circle id="gauge-cpu-arc" class="radial-fill cpu-fill" cx="50" cy="50" r="44"></circle>
+                </svg>
+                <div class="radial-center">
+                  <span id="gauge-cpu-val" class="radial-val">--%</span>
+                  <span class="radial-lbl">CPU</span>
+                </div>
+              </div>
+              <div class="sparkline-wrap" aria-hidden="true">
+                <svg id="cpu-sparkline" viewBox="0 0 120 24" preserveAspectRatio="none"></svg>
+              </div>
+              <div id="cpu-sub" class="gauge-sub">0 cores</div>
+            </div>
+
+            <div class="gauge-card">
+              <div class="radial-wrap">
+                <svg viewBox="0 0 100 100" class="radial-svg">
+                  <circle class="radial-track" cx="50" cy="50" r="44"></circle>
+                  <circle id="gauge-mem-arc" class="radial-fill mem-fill" cx="50" cy="50" r="44"></circle>
+                </svg>
+                <div class="radial-center">
+                  <span id="gauge-mem-val" class="radial-val">--%</span>
+                  <span class="radial-lbl">RAM</span>
+                </div>
+              </div>
+              <div id="mem-sub" class="gauge-sub">-- / -- GB</div>
+            </div>
+
+            <div class="gauge-card">
+              <div class="radial-wrap">
+                <svg viewBox="0 0 100 100" class="radial-svg">
+                  <circle class="radial-track" cx="50" cy="50" r="44"></circle>
+                  <circle id="gauge-temp-arc" class="radial-fill temp-fill" cx="50" cy="50" r="44"></circle>
+                </svg>
+                <div class="radial-center">
+                  <span id="gauge-temp-val" class="radial-val">--°C</span>
+                  <span class="radial-lbl">TEMP</span>
+                </div>
+              </div>
+              <div id="temp-sub" class="gauge-sub">Thermal</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Photo Frame Widget -->
+      <section class="widget-card" data-widget-id="photo">
+        <div class="widget-header">
+          <div class="widget-title">
+            <span class="title-icon">◫</span> Photo Frame
+          </div>
+          <div class="widget-actions">
+            <button id="btn-photo-fit" class="pill-btn" type="button" title="Toggle Cover / Contain">Cover</button>
+            <label class="pill-btn upload-label" title="Upload photo">
+              + Photo
+              <input id="photo-file-input" type="file" accept="image/*" hidden />
+            </label>
+          </div>
+        </div>
+        <div class="widget-body photo-body" id="photo-dropzone">
+          <div id="photo-empty" class="photo-empty">
+            <div class="photo-empty-icon">🖼</div>
+            <p>Drop a photo or click <strong>+ Photo</strong></p>
+          </div>
+          <div id="photo-stage" class="photo-stage hidden">
+            <img id="photo-img" alt="Custom frame" decoding="async" />
+            <div class="photo-overlay">
+              <input id="photo-caption" class="photo-caption-input" type="text" placeholder="Add caption..." />
+              <div class="photo-nav">
+                <button id="btn-photo-prev" type="button" title="Previous">‹</button>
+                <span id="photo-counter">1/1</span>
+                <button id="btn-photo-next" type="button" title="Next">›</button>
+                <button id="btn-photo-remove" type="button" class="danger" title="Remove photo">✕</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Browser Activity Widget -->
+      <section class="widget-card activity-card" data-widget-id="activity">
+        <div class="widget-header">
+          <div class="widget-title">
+            <span class="title-icon">◔</span> Browser Activity
+          </div>
+          <div class="widget-actions">
+            <button id="btn-activity-refresh" class="pill-btn" type="button" title="Refresh activity" aria-label="Refresh activity">↻</button>
+          </div>
+        </div>
+        <div class="widget-body activity-body">
+          <div class="activity-controls">
+            <div class="segmented" id="activity-timeframe" role="group" aria-label="Timeframe">
+              <button type="button" class="seg-btn active" data-tf="today">Today</button>
+              <button type="button" class="seg-btn" data-tf="7d">This Week</button>
+              <button type="button" class="seg-btn" data-tf="30d">This Month</button>
+              <button type="button" class="seg-btn" data-tf="all">All</button>
+            </div>
+            <div class="segmented" id="activity-sort" role="group" aria-label="Sort by">
+              <button type="button" class="seg-btn active" data-sort="visits">Visits</button>
+              <button type="button" class="seg-btn" data-sort="time">Time</button>
+            </div>
+          </div>
+          <div id="activity-list" class="activity-list">
+            <div class="muted-text">Browse websites to see live ranked usage...</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Persistent Notes Widget -->
+      <section class="widget-card" data-widget-id="notes">
+        <div class="widget-header">
+          <div class="widget-title">
+            <span class="title-icon">✎</span> Notes
+          </div>
+          <div class="widget-actions">
+            <span id="notes-status" class="meta-tag">Saved</span>
+            <button id="btn-note-add" class="pill-btn" type="button" title="New Note Tab">+ Note</button>
+          </div>
+        </div>
+        <div class="widget-body notes-body">
+          <div id="notes-tabs" class="notes-tabs"></div>
+          <textarea id="notes-editor" class="notes-editor" placeholder="Write anything here... Automatically saved across sessions."></textarea>
+          <div class="notes-footer">
+            <span id="notes-count">0 chars</span>
+            <button id="btn-note-delete" class="link-danger" type="button">Delete tab</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. To-Do List Widget -->
+      <section class="widget-card" data-widget-id="todos">
+        <div class="widget-header">
+          <div class="widget-title">
+            <span class="title-icon">☑</span> To-Do List
+          </div>
+          <div class="widget-actions">
+            <span id="todo-progress-text" class="meta-tag">0/0</span>
+            <button id="btn-todo-clear" class="pill-btn" type="button" title="Clear completed tasks">Clear Done</button>
+          </div>
+        </div>
+        <div class="widget-body todos-body">
+          <div class="todo-progress-track">
+            <div id="todo-progress-bar" class="todo-progress-bar"></div>
+          </div>
+          <form id="todo-form" class="todo-form">
+            <input id="todo-input" class="input-glass" type="text" placeholder="Add a task..." autocomplete="off" />
+            <button class="btn-accent-sm" type="submit">Add</button>
+          </form>
+          <ul id="todo-list" class="todo-list"></ul>
+        </div>
+      </section>
+
+      <!-- 7. Quick Links Widget -->
+      <section class="widget-card quicklinks-card" data-widget-id="quicklinks">
+        <div class="widget-header">
+          <div class="widget-title">
+            <span class="title-icon">✦</span> Quick Links
+          </div>
+          <div class="widget-actions">
+            <button id="btn-ql-edit" class="pill-btn" type="button" title="Edit or delete sites" aria-pressed="false">Edit</button>
+            <button id="btn-ql-add" class="pill-btn" type="button" title="Add a site">+ Site</button>
+          </div>
+        </div>
+        <div id="ql-body" class="widget-body ql-body">
+          <div id="ql-grid" class="ql-grid"></div>
+        </div>
+      </section>
+
+      <!-- 8. Search Bar Widget -->
+      <section class="widget-card search-card" data-widget-id="search">
+        <div class="widget-body srch-body">
+          <form id="srch-form" class="srch-form" role="search">
+            <button id="srch-engine-btn" class="srch-engine-btn" type="button" aria-haspopup="menu" aria-expanded="false">
+              <span id="srch-engine-icon" class="srch-engine-icon"></span>
+              <span class="chevron-down">▾</span>
+            </button>
+            <input id="srch-input" class="srch-input" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search" />
+            <button class="srch-go" type="submit" title="Search (Shift+Enter for a new tab)" aria-label="Search">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+              <span class="srch-go-label">Search</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 9. Weather Widget -->
+      <section class="widget-card weather-card" data-widget-id="weather">
+        <div class="widget-header">
+          <div class="widget-title">
+            <span class="title-icon">☁</span> Weather
+          </div>
+          <div class="widget-actions">
+            <button id="btn-wx-refresh" class="pill-btn" type="button" title="Refresh weather" aria-label="Refresh weather">↻</button>
+            <button id="btn-wx-place" class="pill-btn" type="button" title="Change location">Location</button>
+          </div>
+        </div>
+        <div id="wx-body" class="widget-body wx-body"></div>
+      </section>
+
+      <!-- 10. Calendar Widget -->
+      <section class="widget-card calendar-card" data-widget-id="calendar">
+        <div class="widget-header">
+          <div class="widget-title">
+            <span class="title-icon">▦</span>
+            <button id="cal-title" class="cal-title" type="button">Calendar</button>
+          </div>
+          <div class="widget-actions">
+            <button id="btn-cal-prev" class="pill-btn cal-nav" type="button" title="Previous month" aria-label="Previous month">‹</button>
+            <button id="btn-cal-next" class="pill-btn cal-nav" type="button" title="Next month" aria-label="Next month">›</button>
+          </div>
+        </div>
+        <div id="cal-body" class="widget-body cal-body"></div>
+      </section>
+
+      <!-- 11. Analog Clock Widget -->
+      <section class="widget-card analog-card" data-widget-id="analog">
+        <div id="ac-body" class="widget-body ac-body">
+          <svg id="ac-svg" class="ac-svg" viewBox="-100 -100 200 200" role="img" aria-label="Analog clock"></svg>
+          <div id="ac-date" class="ac-date"></div>
+        </div>
+      </section>
+
+      <!-- 12. Countdown Widget -->
+      <section class="widget-card countdown-card" data-widget-id="countdown">
+        <div class="widget-header">
+          <div class="widget-title">
+            <span class="title-icon">⧗</span> Countdown
+          </div>
+          <div class="widget-actions">
+            <button id="btn-cd-edit" class="pill-btn" type="button">Edit</button>
+          </div>
+        </div>
+        <div id="cd-body" class="widget-body cd-body"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Bookmarks Folder / More Popover -->
+  <div id="bm-popover" class="bm-popover hidden" role="dialog" aria-label="Bookmarks Menu"></div>
+
+  <!-- Bookmarks Context Menu & Edit Modal -->
+  <div id="bm-context-menu" class="bm-context-menu hidden" role="menu"></div>
+  <div id="bm-edit-modal" class="bm-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Edit Bookmark">
+    <form id="bm-edit-form" class="bm-modal-card">
+      <div class="bm-modal-header">
+        <h3 id="bm-modal-title">Edit Bookmark</h3>
+        <button id="bm-modal-close" class="pill-btn" type="button">✕</button>
+      </div>
+      <label class="bm-field">
+        <span>Name</span>
+        <input id="bm-edit-name" class="input-glass" type="text" required autocomplete="off" />
+      </label>
+      <label id="bm-edit-url-wrap" class="bm-field">
+        <span>URL</span>
+        <input id="bm-edit-url" class="input-glass" type="url" required autocomplete="off" />
+      </label>
+      <div class="bm-modal-actions">
+        <button id="bm-modal-cancel" class="btn-ghost-sm" type="button">Cancel</button>
+        <button class="btn-accent-sm" type="submit">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Search engine picker (lives outside the card so it isn't clipped) -->
+  <div id="srch-menu" class="srch-menu hidden" role="menu" aria-label="Choose search engine"></div>
+
+  <!-- Quick Links Add / Edit Modal -->
+  <div id="ql-modal" class="bm-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ql-modal-title">
+    <form id="ql-form" class="bm-modal-card" novalidate>
+      <div class="bm-modal-header">
+        <h3 id="ql-modal-title">Add Site</h3>
+        <button id="ql-modal-close" class="pill-btn" type="button" aria-label="Close">✕</button>
+      </div>
+      <label class="bm-field">
+        <span>Name</span>
+        <input id="ql-name" class="input-glass" type="text" placeholder="e.g. GitHub" autocomplete="off" maxlength="60" />
+      </label>
+      <label class="bm-field">
+        <span>URL</span>
+        <input id="ql-url" class="input-glass" type="text" placeholder="github.com" autocomplete="off" spellcheck="false" />
+        <span id="ql-url-error" class="ql-field-error hidden">Enter a valid web address (http or https).</span>
+      </label>
+      <div class="bm-modal-actions">
+        <button id="ql-modal-delete" class="link-danger ql-modal-delete hidden" type="button">Delete</button>
+        <button id="ql-modal-cancel" class="btn-ghost-sm" type="button">Cancel</button>
+        <button class="btn-accent-sm" type="submit">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Non-blocking Floating Customizer Popover (Widgets / Appearance) -->
+  <div id="customizer-popover" class="customizer-popover hidden" aria-label="Customization Settings">
+    <div class="drawer-header">
+      <h2 id="customizer-popover-title">Appearance &amp; Widgets</h2>
+      <button id="btn-close-drawer" class="pill-btn" type="button">✕</button>
+    </div>
+    <div class="drawer-content">
+      <div id="panel-widgets" class="drawer-section">
+        <h3>Visible Widgets</h3>
+        <div id="widget-toggles" class="widget-toggles"></div>
+      </div>
+
+      <div id="panel-layouts" class="drawer-section-group hidden">
+        <div class="drawer-section">
+          <h3>Save current layout</h3>
+          <form id="layout-save-form" class="layout-save-row">
+            <input id="layout-name" class="input-glass" type="text" maxlength="40" placeholder="e.g. Study setup" autocomplete="off" required />
+            <button class="btn-accent-sm" type="submit">Save</button>
+          </form>
+          <p class="layout-hint">Saving with an existing name updates that layout.</p>
+        </div>
+        <div class="drawer-section">
+          <h3>Saved layouts</h3>
+          <div id="layout-list" class="layout-list"></div>
+        </div>
+        <div class="drawer-section">
+          <button id="btn-layout-default" class="btn-ghost-sm layout-default-btn" type="button">↺ Restore default layout</button>
+        </div>
+      </div>
+
+      <div id="panel-appearance" class="drawer-section-group">
+        <div class="drawer-section">
+          <h3>Accent Color</h3>
+          <div class="accent-row">
+            <input id="accent-color-picker" type="color" value="#38bdf8" />
+            <button id="btn-accent-reset" class="pill-btn" type="button">Theme Default</button>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <h3>Background Wallpaper</h3>
+          <div class="wallpaper-controls">
+            <label class="btn-glass upload-label">
+              Upload Wallpaper
+              <input id="wallpaper-file-input" type="file" accept="image/*" hidden />
+            </label>
+            <button id="btn-wallpaper-clear" class="pill-btn" type="button">Clear</button>
+          </div>
+          <label class="slider-label">
+            Wallpaper Blur <span id="val-blur">10px</span>
+            <input id="slider-blur" type="range" min="0" max="30" value="10" />
+          </label>
+          <label class="slider-label">
+            Card Opacity <span id="val-opacity">72%</span>
+            <input id="slider-opacity" type="range" min="35" max="95" value="72" />
+          </label>
+        </div>
+
+        <div class="drawer-section">
+          <h3>Bookmarks Behavior</h3>
+          <label class="toggle-row">
+            <input id="chk-pin-bookmarks" type="checkbox" />
+            <span>Also move new bookmarks to front in Chrome's bookmark bar</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
