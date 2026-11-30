@@ -2370,6 +2370,26 @@ body.customize-mode .resize-corner {
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--surface-hover); border-radius: 999px; }
 
+/* The page's own scrollbar is drawn outside the page, so a transparent track
+   there shows the browser's default white. Give it the theme's background,
+   and tell the browser whether the page is dark or light. */
+:root { color-scheme: dark; }
+:root[data-tone="light"] { color-scheme: light; }
+html::-webkit-scrollbar,
+body::-webkit-scrollbar { width: 8px; }
+html::-webkit-scrollbar-track,
+body::-webkit-scrollbar-track { background: var(--bg-base); }
+html::-webkit-scrollbar-thumb,
+body::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--text-secondary) 35%, var(--bg-base));
+  border: 2px solid var(--bg-base);
+  border-radius: 999px;
+}
+html::-webkit-scrollbar-thumb:hover,
+body::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--text-secondary) 55%, var(--bg-base));
+}
+
 /* ==========================================================================
    7. Quick Links Widget (tile size computed in JS from the widget's size)
    ========================================================================== */
