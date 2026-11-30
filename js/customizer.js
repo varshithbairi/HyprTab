@@ -25,16 +25,31 @@ import {
   computePixelBspRects,
   repairDwindleTiles,
   hasAnyCollision,
-  findNearestFreeSpot
+  findNearestFreeSpot,
+  LAYOUT_PRESETS,
+  DEFAULT_PRESET,
+  presetLayout,
+  presetWidgetCount,
+  freeToSnapTiles
 } from './tiling.js';
 
 const THEMES = [
-  { id: 'obsidian', name: 'Obsidian Glass', swatch: 'linear-gradient(135deg, #38bdf8, #818cf8)' },
-  { id: 'solaris', name: 'Solaris Light', swatch: 'linear-gradient(135deg, #ea580c, #fbbf24)' },
-  { id: 'emerald', name: 'Emerald Cyber', swatch: 'linear-gradient(135deg, #10b981, #2dd4bf)' },
-  { id: 'nordic', name: 'Nordic Frost', swatch: 'linear-gradient(135deg, #60a5fa, #c4b5fd)' },
-  { id: 'sunset', name: 'Crimson Sunset', swatch: 'linear-gradient(135deg, #fb7185, #fbbf24)' }
+  // Dark
+  { id: 'obsidian', name: 'Midnight Blue', tone: 'dark', swatch: 'linear-gradient(135deg, #38bdf8, #818cf8)' },
+  { id: 'graphite', name: 'Charcoal', tone: 'dark', swatch: 'linear-gradient(135deg, #3f3f46, #e4e4e7)' },
+  { id: 'emerald', name: 'Emerald', tone: 'dark', swatch: 'linear-gradient(135deg, #10b981, #2dd4bf)' },
+  { id: 'mocha', name: 'Mocha Brown', tone: 'dark', swatch: 'linear-gradient(135deg, #f0a46c, #d9b98a)' },
+  { id: 'rose', name: 'Plum', tone: 'dark', swatch: 'linear-gradient(135deg, #f472b6, #c4b5fd)' },
+  { id: 'amethyst', name: 'Violet', tone: 'dark', swatch: 'linear-gradient(135deg, #a78bfa, #f0abfc)' },
+  // Light
+  { id: 'solaris', name: 'Warm Cream', tone: 'light', swatch: 'linear-gradient(135deg, #ea580c, #fbbf24)' },
+  { id: 'porcelain', name: 'Cool White', tone: 'light', swatch: 'linear-gradient(135deg, #2f80ed, #e6e9ee)' },
+  { id: 'sage', name: 'Sage Green', tone: 'light', swatch: 'linear-gradient(135deg, #3d9a58, #c9dcc0)' },
+  { id: 'sakura', name: 'Blush Pink', tone: 'light', swatch: 'linear-gradient(135deg, #e0558f, #f6cfdc)' }
 ];
+
+// Themes that were removed, mapped to the closest remaining one
+const RETIRED_THEMES = { nordic: 'obsidian', ocean: 'obsidian', sunset: 'rose' };
 
 const CONTROL_MARKUP = `
   <div class="widget-controls-overlay">
@@ -54,7 +69,7 @@ const CONTROL_MARKUP = `
   <div class="resize-corner resize-corner-br" data-resize="corner-br" title="Drag bottom-right corner to resize"></div>
 `;
 
-function createDefaultSettings(stageH = 650) {
+function createDefaultSettings(stageH = 650, stageW) {
   return {
     layoutVersion: LAYOUT_VERSION,
     tilingMode: true,
@@ -64,8 +79,8 @@ function createDefaultSettings(stageH = 650) {
     cardOpacity: 72,
     pinNewBookmarksFirst: false,
     freeUnits: FREE_UNITS_VERSION,
-    dwindleTiles: createDefaultDwindleTiles(stageH),
-    freeLayout: createDefaultFreeLayout(stageH)
+    dwindleTiles: createDefaultDwindleTiles(stageH, stageW),
+    freeLayout: createDefaultFreeLayout(stageH, stageW)
   };
 }
 
@@ -90,7 +105,7 @@ export async function initCustomizer() {
   const layoutSaveForm = document.getElementById('layout-save-form');
   const layoutNameInput = document.getElementById('layout-name');
   const layoutListEl = document.getElementById('layout-list');
-  const btnLayoutDefault = document.getElementById('btn-layout-default');
+  const presetListEl = document.getElementById('preset-list');
 
   const btnWidgetsPanel = document.getElementById('btn-toggle-widgets-panel');
   const btnAppearancePanel = document.getElementById('btn-toggle-appearance-panel');
@@ -116,7 +131,11 @@ export async function initCustomizer() {
     return Math.max(540, Math.round(window.innerHeight - 92));
   }
 
-  let settings = createDefaultSettings(getViewportStageHeight());
+  function getStageWidth() {
+    return stage.getBoundingClientRect().width || window.innerWidth - 48 || 1200;
+  }
+
+  let settings = createDefaultSettings(getViewportStageHeight(), getStageWidth());
   let activePopoverTab = null;
   let customizeControlsMounted = false;
   let activeWpObjectUrl = null;
@@ -135,7 +154,7 @@ export async function initCustomizer() {
   if (saved) {
     if ((saved.layoutVersion || 0) < LAYOUT_VERSION) {
       settings = {
-        ...createDefaultSettings(initialStageH),
+        ...createDefaultSettings(initialStageH, getStageWidth()),
         theme: saved.theme || 'obsidian',
         customAccent: saved.customAccent || '',
         wpBlur: saved.wpBlur ?? 10,
@@ -151,11 +170,11 @@ export async function initCustomizer() {
       const stageW0 = stage.getBoundingClientRect().width || window.innerWidth || 1200;
 
       settings = {
-        ...createDefaultSettings(initialStageH),
+        ...createDefaultSettings(initialStageH, getStageWidth()),
         ...saved,
         freeUnits: FREE_UNITS_VERSION,
-        dwindleTiles: saved.dwindleTiles ? cloneTiles(saved.dwindleTiles) : createDefaultDwindleTiles(initialStageH),
-        freeLayout: { ...createDefaultFreeLayout(initialStageH), ...(savedFree || {}) }
+        dwindleTiles: saved.dwindleTiles ? cloneTiles(saved.dwindleTiles) : createDefaultDwindleTiles(initialStageH, stageW0),
+        freeLayout: { ...createDefaultFreeLayout(initialStageH, stageW0), ...(savedFree || {}) }
       };
 
       // Widgets added in a newer version are missing from the saved layout.
@@ -163,7 +182,7 @@ export async function initCustomizer() {
       // absent from it is genuinely new: slot it into both layouts once.
       const newIds = savedFree ? WORKSPACE_IDS.filter((id) => !(id in savedFree)) : [];
       if (newIds.length) {
-        const defaults = createDefaultFreeLayout(initialStageH);
+        const defaults = createDefaultFreeLayout(initialStageH, stageW0);
         for (const id of newIds) {
           if (saved.dwindleTiles && !settings.dwindleTiles[id]) {
             settings.dwindleTiles = insertTileDwindle(settings.dwindleTiles, id, stageW0);
@@ -237,7 +256,10 @@ export async function initCustomizer() {
             <span class="swatch" style="background: ${t.swatch}"></span>
             <span>${escapeHtml(t.name)}</span>
           </span>
-          <span class="theme-menu-check">${isActive ? '✓' : ''}</span>
+          <span class="theme-menu-right">
+            <span class="theme-tone theme-tone-${t.tone}">${t.tone === 'light' ? 'Light' : 'Dark'}</span>
+            <span class="theme-menu-check">${isActive ? '✓' : ''}</span>
+          </span>
         </button>
       `;
     }).join('');
@@ -323,9 +345,12 @@ export async function initCustomizer() {
   });
 
   function applyTheme() {
+    if (RETIRED_THEMES[settings.theme]) settings.theme = RETIRED_THEMES[settings.theme];
     document.documentElement.setAttribute('data-theme', settings.theme || 'obsidian');
     const activeTheme = THEMES.find((t) => t.id === settings.theme) || THEMES[0];
     if (activeSwatch) activeSwatch.style.background = activeTheme.swatch;
+    // Lets styles react to light vs dark themes (e.g. the Moon card's night sky)
+    document.documentElement.dataset.tone = activeTheme.tone || 'dark';
 
     if (settings.customAccent) {
       document.documentElement.style.setProperty('--accent', settings.customAccent);
@@ -502,33 +527,14 @@ export async function initCustomizer() {
       freeDirty = false;
       settings.tilingMode = false;
     } else {
-      if (freeDirty) {
-        const visibleItems = WORKSPACE_IDS.filter((id) => settings.freeLayout[id]?.visible).map((id) => {
-          const r = settings.freeLayout[id];
-          return { id, x: r.x, y: r.y, w: r.w, h: r.h };
-        });
-        if (visibleItems.length) {
-          const maxY = Math.max(...visibleItems.map((i) => i.y + i.h), 1);
-          const totalPx = Math.max(getViewportStageHeight(), maxY);
-          const norm = visibleItems.map((i) => ({
-            id: i.id,
-            x: i.x,
-            y: i.y / maxY,
-            w: i.w,
-            h: i.h / maxY
-          }));
-          const tree = buildDwindleFromRects(norm);
-          const minRoot = getBspMinSize(tree);
-          settings.dwindleTiles = computePixelBspRects(tree, {
-            x: 0,
-            y: 0,
-            w: 1,
-            h: Math.max(Math.round(totalPx), minRoot.minH)
-          });
-        } else {
-          settings.dwindleTiles = {};
-        }
-      }
+      // Always convert from what's on screen in Free mode (the stored Snap
+      // tiles can be stale, e.g. after applying a layout saved in Free mode),
+      // adjusting widgets only as much as Snap's no-gaps rule needs
+      const visibleItems = WORKSPACE_IDS.filter((id) => settings.freeLayout[id]?.visible).map((id) => {
+        const r = settings.freeLayout[id];
+        return { id, x: r.x, y: r.y, w: r.w, h: r.h };
+      });
+      settings.dwindleTiles = visibleItems.length ? freeToSnapTiles(visibleItems, getStageWidth()) : {};
       if (hasTileOverlap(settings.dwindleTiles)) {
         settings.dwindleTiles = repairDwindleTiles(settings.dwindleTiles, getViewportStageHeight());
       }
@@ -690,15 +696,37 @@ export async function initCustomizer() {
     renderSavedLayouts();
   });
 
-  btnLayoutDefault.addEventListener('click', async (e) => {
+  // Presets: ready-made arrangements, built for the current screen width
+  function renderPresets() {
+    presetListEl.innerHTML = LAYOUT_PRESETS.map((p) => {
+      const count = presetWidgetCount(p);
+      return `
+        <div class="layout-item" data-preset-id="${escapeHtml(p.id)}">
+          <div class="layout-info">
+            <span class="layout-name">${escapeHtml(p.name)}${p === DEFAULT_PRESET ? ' <em class="layout-badge">Default</em>' : ''}</span>
+            <span class="layout-meta">${escapeHtml(p.description)}${p.tiles ? '' : ` · ${count} widgets`}</span>
+          </div>
+          <div class="layout-actions">
+            <button type="button" class="btn-accent-sm" data-preset-action="apply">Apply</button>
+          </div>
+        </div>`;
+    }).join('');
+  }
+  renderPresets();
+
+  presetListEl.addEventListener('click', async (e) => {
+    const btn = e.target.closest('[data-preset-action="apply"]');
+    if (!btn) return;
     e.stopPropagation();
-    if (!window.confirm('Replace the current layout with the default one? Save it first if you want to keep it.')) return;
-    const stageH = getViewportStageHeight();
-    settings.dwindleTiles = createDefaultDwindleTiles(stageH);
-    settings.freeLayout = createDefaultFreeLayout(stageH);
-    freeDirty = false;
-    await saveSettings();
-    renderLayout();
+    const preset = LAYOUT_PRESETS.find((p) => p.id === btn.closest('.layout-item')?.dataset.presetId);
+    if (!preset) return;
+    if (!window.confirm(`Replace your current layout with the "${preset.name}" preset? Save it first if you want to keep it.`)) return;
+    const layout = presetLayout(preset, getStageWidth());
+    // Hand-made presets open in the mode they were designed in; the others keep
+    // the current mode. Widgets a preset leaves out stay hidden.
+    await applyLayout({ ...layout, tilingMode: layout.tilingMode ?? settings.tilingMode });
+    btn.textContent = 'Applied ✓';
+    setTimeout(() => { btn.textContent = 'Apply'; }, 1500);
   });
 
   accentPicker.addEventListener('input', async () => {

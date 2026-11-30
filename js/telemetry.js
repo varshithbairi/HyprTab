@@ -23,13 +23,6 @@ function initSizeTiers() {
     return 'lg'; // + AM/PM & time zone pills
   };
 
-  const sysTier = (w, h) => {
-    if (h < 120 || w < 210) return 'xs'; // plain numbers, no rings
-    if (h < 150 || w < 280) return 'sm'; // rings, no header / sub text
-    if (h < 180) return 'md'; // + header, no sparkline
-    return 'lg';
-  };
-
   const watch = (card, pick, attr) => {
     if (!card) return;
     new ResizeObserver(() => {
@@ -38,13 +31,45 @@ function initSizeTiers() {
       if (!w || !h) return;
       const tier = pick(w, h);
       if (card.getAttribute(attr) !== tier) card.setAttribute(attr, tier);
-      // Numbers-only layout: side by side when wide, stacked rows when tall
-      if (attr === 'data-sys-tier') card.toggleAttribute('data-sys-rows', w / h < 2.1);
     }).observe(card);
   };
 
+  // System: work out how big the rings could be side by side (3 columns) vs
+  // stacked (3 rows) and use whichever fits bigger rings. Plain numbers only
+  // when neither layout has room for a usable ring.
+  const sysLayout = (w, h) => {
+    const innerW = w - 26;
+    const innerH = h - 22;
+    const header = 32;
+    const sideRing = Math.min((innerW - 16) / 3 - 12, innerH - header - 30);
+    const stackRing = Math.min(innerW * 0.5, (innerH - header - 8) / 3 - 8);
+    if (Math.max(sideRing, stackRing) < 50) {
+      return { tier: 'xs', stack: false, rows: w / h < 2.1 };
+    }
+    if (stackRing > sideRing) {
+      // Stacked rows: header when there's height for it; the detail text
+      // ("16 cores", "12.6 / 16 GB") beside each ring when there's width
+      return { tier: h >= 330 ? 'md' : 'sm', stack: true, sub: innerW >= 170 };
+    }
+    if (h < 150 || w < 280) return { tier: 'sm' }; // rings, no header / sub text
+    if (h < 180) return { tier: 'md' }; // + header, no sparkline
+    return { tier: 'lg' };
+  };
+
+  if (sysCard) {
+    new ResizeObserver(() => {
+      const w = sysCard.clientWidth;
+      const h = sysCard.clientHeight;
+      if (!w || !h) return;
+      const l = sysLayout(w, h);
+      if (sysCard.dataset.sysTier !== l.tier) sysCard.dataset.sysTier = l.tier;
+      sysCard.toggleAttribute('data-sys-stack', Boolean(l.stack));
+      sysCard.toggleAttribute('data-sys-stack-sub', Boolean(l.sub));
+      sysCard.toggleAttribute('data-sys-rows', Boolean(l.rows)); // numbers-only, one per row
+    }).observe(sysCard);
+  }
+
   watch(clockCard, clockTier, 'data-clock-tier');
-  watch(sysCard, sysTier, 'data-sys-tier');
 }
 
 function initClock() {

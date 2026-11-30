@@ -72,50 +72,169 @@
   --shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
 }
 
-[data-theme="nordic"] {
-  --bg-base: #0c1420;
-  --bg-grad-1: #132033;
-  --bg-grad-2: #1b2c44;
-  --orb-1: rgba(125, 211, 252, 0.2);
-  --orb-2: rgba(147, 197, 253, 0.16);
-  --orb-3: rgba(196, 181, 253, 0.15);
-  --card-bg: rgba(21, 34, 53, var(--card-alpha, 0.74));
-  --card-border: rgba(186, 230, 253, 0.14);
-  --card-border-hover: rgba(186, 230, 253, 0.3);
-  --text-primary: #f0f9ff;
-  --text-secondary: #93c5fd;
-  --accent: #60a5fa;
-  --accent-2: #a5b4fc;
-  --success: #34d399;
+
+
+/* Graphite: flat #141415 page so it blends with a matching browser toolbar */
+[data-theme="graphite"] {
+  --bg-base: #141415;
+  --bg-grad-1: #141415;
+  --bg-grad-2: #141415;
+  --orb-1: transparent;
+  --orb-2: transparent;
+  --orb-3: transparent;
+  --card-bg: rgba(31, 31, 33, var(--card-alpha, 0.78));
+  --card-border: rgba(255, 255, 255, 0.075);
+  --card-border-hover: rgba(255, 255, 255, 0.16);
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --accent: #e4e4e7;
+  --accent-2: #a1a1aa;
+  --success: #4ade80;
   --warning: #fbbf24;
   --danger: #f87171;
-  --surface-subtle: rgba(186, 230, 253, 0.06);
-  --surface-hover: rgba(186, 230, 253, 0.14);
-  --popover-bg: rgba(15, 26, 43, 0.97);
-  --shadow: 0 20px 45px rgba(4, 12, 24, 0.45);
+  --surface-subtle: rgba(255, 255, 255, 0.045);
+  --surface-hover: rgba(255, 255, 255, 0.1);
+  --popover-bg: rgba(26, 26, 28, 0.98);
+  --shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
 }
 
-[data-theme="sunset"] {
-  --bg-base: #160914;
-  --bg-grad-1: #240e22;
-  --bg-grad-2: #2f1423;
-  --orb-1: rgba(244, 63, 94, 0.24);
-  --orb-2: rgba(245, 158, 11, 0.2);
-  --orb-3: rgba(168, 85, 247, 0.18);
-  --card-bg: rgba(34, 14, 30, var(--card-alpha, 0.74));
-  --card-border: rgba(251, 146, 60, 0.16);
-  --card-border-hover: rgba(251, 146, 60, 0.34);
-  --text-primary: #fff1f2;
-  --text-secondary: #fda4af;
-  --accent: #fb7185;
-  --accent-2: #fbbf24;
-  --success: #34d399;
-  --warning: #fbbf24;
-  --danger: #f43f5e;
-  --surface-subtle: rgba(255, 255, 255, 0.06);
-  --surface-hover: rgba(255, 255, 255, 0.14);
-  --popover-bg: rgba(30, 12, 27, 0.97);
-  --shadow: 0 20px 45px rgba(10, 2, 8, 0.5);
+[data-theme="sage"] {
+  --bg-base: #edf2ea;
+  --bg-grad-1: #e4ebe0;
+  --bg-grad-2: #f5f8f2;
+  --orb-1: rgba(34, 197, 94, 0.08);
+  --orb-2: rgba(132, 204, 22, 0.07);
+  --orb-3: rgba(20, 184, 166, 0.05);
+  --card-bg: rgba(252, 254, 250, var(--card-alpha, 0.86));
+  --card-border: rgba(30, 60, 35, 0.09);
+  --card-border-hover: rgba(30, 60, 35, 0.18);
+  --text-primary: #142118;
+  --text-secondary: #4c5e52;
+  --accent: #3d9a58;
+  --accent-2: #7a9a3c;
+  --success: #15803d;
+  --warning: #b45309;
+  --danger: #c62828;
+  --surface-subtle: rgba(30, 60, 35, 0.04);
+  --surface-hover: rgba(30, 60, 35, 0.08);
+  --popover-bg: rgba(252, 254, 250, 0.98);
+  --shadow: 0 14px 34px rgba(20, 40, 25, 0.08);
+}
+
+[data-theme="sakura"] {
+  --bg-base: #f8eef2;
+  --bg-grad-1: #f3e4ea;
+  --bg-grad-2: #fcf6f8;
+  --orb-1: rgba(244, 114, 182, 0.1);
+  --orb-2: rgba(251, 146, 60, 0.06);
+  --orb-3: rgba(167, 139, 250, 0.06);
+  --card-bg: rgba(255, 252, 253, var(--card-alpha, 0.86));
+  --card-border: rgba(90, 30, 55, 0.09);
+  --card-border-hover: rgba(90, 30, 55, 0.18);
+  --text-primary: #2a1520;
+  --text-secondary: #6b4f5d;
+  --accent: #e0558f;
+  --accent-2: #9b6bd6;
+  --success: #047857;
+  --warning: #b45309;
+  --danger: #c81e1e;
+  --surface-subtle: rgba(90, 30, 55, 0.04);
+  --surface-hover: rgba(90, 30, 55, 0.08);
+  --popover-bg: rgba(255, 251, 252, 0.98);
+  --shadow: 0 14px 34px rgba(90, 30, 55, 0.08);
+}
+
+[data-theme="mocha"] {
+  --bg-base: #15110e;
+  --bg-grad-1: #1e1813;
+  --bg-grad-2: #231b15;
+  --orb-1: rgba(234, 150, 90, 0.16);
+  --orb-2: rgba(200, 120, 80, 0.12);
+  --orb-3: rgba(250, 200, 140, 0.08);
+  --card-bg: rgba(36, 29, 24, var(--card-alpha, 0.76));
+  --card-border: rgba(255, 230, 200, 0.1);
+  --card-border-hover: rgba(255, 230, 200, 0.22);
+  --text-primary: #f5ebe0;
+  --text-secondary: #b9a693;
+  --accent: #f0a46c;
+  --accent-2: #d9b98a;
+  --success: #8fce8b;
+  --warning: #f2c46d;
+  --danger: #ef7d6d;
+  --surface-subtle: rgba(255, 230, 200, 0.055);
+  --surface-hover: rgba(255, 230, 200, 0.12);
+  --popover-bg: rgba(32, 26, 21, 0.97);
+  --shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="rose"] {
+  --bg-base: #140c12;
+  --bg-grad-1: #1f1220;
+  --bg-grad-2: #24131d;
+  --orb-1: rgba(244, 114, 182, 0.18);
+  --orb-2: rgba(167, 139, 250, 0.14);
+  --orb-3: rgba(251, 191, 36, 0.07);
+  --card-bg: rgba(33, 20, 31, var(--card-alpha, 0.76));
+  --card-border: rgba(255, 200, 230, 0.1);
+  --card-border-hover: rgba(255, 200, 230, 0.22);
+  --text-primary: #fdf2f8;
+  --text-secondary: #d4a8c0;
+  --accent: #f472b6;
+  --accent-2: #c4b5fd;
+  --success: #6ee7b7;
+  --warning: #fcd34d;
+  --danger: #fb7185;
+  --surface-subtle: rgba(255, 200, 230, 0.055);
+  --surface-hover: rgba(255, 200, 230, 0.12);
+  --popover-bg: rgba(30, 17, 28, 0.97);
+  --shadow: 0 18px 42px rgba(8, 2, 6, 0.5);
+}
+
+
+[data-theme="amethyst"] {
+  --bg-base: #0e0a1a;
+  --bg-grad-1: #181030;
+  --bg-grad-2: #1d1236;
+  --orb-1: rgba(167, 139, 250, 0.22);
+  --orb-2: rgba(232, 121, 249, 0.14);
+  --orb-3: rgba(96, 165, 250, 0.1);
+  --card-bg: rgba(26, 18, 48, var(--card-alpha, 0.76));
+  --card-border: rgba(196, 181, 253, 0.1);
+  --card-border-hover: rgba(196, 181, 253, 0.22);
+  --text-primary: #f5f3ff;
+  --text-secondary: #aea4d6;
+  --accent: #a78bfa;
+  --accent-2: #f0abfc;
+  --success: #6ee7b7;
+  --warning: #fcd34d;
+  --danger: #fb7185;
+  --surface-subtle: rgba(196, 181, 253, 0.055);
+  --surface-hover: rgba(196, 181, 253, 0.12);
+  --popover-bg: rgba(22, 15, 42, 0.97);
+  --shadow: 0 18px 42px rgba(4, 2, 12, 0.5);
+}
+
+[data-theme="porcelain"] {
+  --bg-base: #eef0f3;
+  --bg-grad-1: #e6e9ee;
+  --bg-grad-2: #f6f7f9;
+  --orb-1: rgba(99, 102, 241, 0.08);
+  --orb-2: rgba(14, 165, 233, 0.07);
+  --orb-3: rgba(244, 114, 182, 0.05);
+  --card-bg: rgba(255, 255, 255, var(--card-alpha, 0.86));
+  --card-border: rgba(15, 23, 42, 0.09);
+  --card-border-hover: rgba(15, 23, 42, 0.18);
+  --text-primary: #111827;
+  --text-secondary: #545e6e;
+  --accent: #2f80ed;
+  --accent-2: #0891b2;
+  --success: #047857;
+  --warning: #b45309;
+  --danger: #dc2626;
+  --surface-subtle: rgba(15, 23, 42, 0.04);
+  --surface-hover: rgba(15, 23, 42, 0.08);
+  --popover-bg: rgba(255, 255, 255, 0.98);
+  --shadow: 0 14px 34px rgba(15, 23, 42, 0.08);
 }
 
 * {
@@ -289,6 +408,30 @@ body.has-wallpaper .customize-banner {
   font-size: 0.85rem;
   font-weight: 700;
 }
+
+.theme-menu-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.theme-menu-check {
+  min-width: 10px;
+}
+
+/* Small tag showing whether a theme is dark or light */
+.theme-tone {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  color: var(--text-secondary);
+}
+
+.theme-tone-dark { background: #18181b; color: #d4d4d8; border-color: #3f3f46; }
+.theme-tone-light { background: #f4f4f5; color: #3f3f46; border-color: #d4d4d8; }
 
 .swatch {
   width: 11px;
@@ -1684,6 +1827,38 @@ body.customize-mode .resize-corner {
 .telemetry-card[data-sys-tier="xs"] .gauge-card:nth-child(2) .radial-val { color: var(--accent-2); }
 .telemetry-card[data-sys-tier="xs"] .gauge-card:nth-child(3) .radial-val { color: var(--warning); }
 
+/* Tall widget with room for rings: stack them, one metric per row */
+.telemetry-card[data-sys-stack] .telemetry-vitals {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.telemetry-card[data-sys-stack] .gauge-card {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 6px 10px;
+}
+.telemetry-card[data-sys-stack] .radial-wrap {
+  flex: none;
+  height: 100%;
+  width: auto;
+  aspect-ratio: 1;
+  max-width: 50%;
+}
+.telemetry-card[data-sys-stack] .radial-svg { max-width: none; max-height: none; }
+.telemetry-card[data-sys-stack] .sparkline-wrap { display: none; }
+.telemetry-card[data-sys-stack] .gauge-sub {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  font-size: 0.74rem;
+}
+.telemetry-card[data-sys-stack]:not([data-sys-stack-sub]) .gauge-sub { display: none; }
+.telemetry-card[data-sys-stack][data-sys-stack-sub] .gauge-sub { display: block; }
+.telemetry-card[data-sys-stack]:not([data-sys-stack-sub]) .gauge-card { justify-content: center; }
+
 /* Tall & narrow: one row per metric — label left, number right */
 .telemetry-card[data-sys-tier="xs"][data-sys-rows] .telemetry-vitals {
   grid-template-columns: minmax(0, 1fr);
@@ -1838,6 +2013,18 @@ body.customize-mode .resize-corner {
   color: var(--text-primary);
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.note-tab-input {
+  border: 1px solid var(--accent);
+  background: var(--surface-hover);
+  color: var(--text-primary);
+  padding: 3px 9px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.72rem;
+  outline: none;
+  min-width: 0;
 }
 
 .notes-editor {
@@ -2690,12 +2877,12 @@ body.customize-mode .resize-corner {
 }
 
 /* Taller: add the stats row */
-@container (min-height: 150px) {
+@container (min-height: 140px) {
   .wx-stats { display: grid; }
 }
 
 /* Wide: forecast beside the current conditions */
-@container (min-width: 400px) and (min-height: 110px) {
+@container (min-width: 330px) and (min-height: 90px) {
   .wx-forecast { display: flex; flex: 1.25; }
   .wx-now {
     flex-wrap: wrap;
@@ -2705,8 +2892,18 @@ body.customize-mode .resize-corner {
   .wx-now .wx-meta { flex-basis: 100%; }
 }
 
+/* Show as many forecast days as fit (each row ~22px).
+   Without the stats row the forecast gets the full height… */
+@container (max-height: 117px) { .wx-day:nth-child(n + 5) { display: none; } }
+@container (max-height: 95px) { .wx-day:nth-child(n + 4) { display: none; } }
+/* …with the stats row (~58px incl. gap) it gets the rest */
+@container (min-height: 140px) and (max-height: 175px) { .wx-day:nth-child(n + 5) { display: none; } }
+@container (min-height: 140px) and (max-height: 153px) { .wx-day:nth-child(n + 4) { display: none; } }
+
 /* Tall and narrow: forecast stacked under the current conditions */
-@container (max-width: 399px) and (min-height: 300px) {
+@container (max-width: 329px) and (min-height: 250px) and (max-height: 293px) { .wx-day:nth-child(n + 5) { display: none; } }
+@container (max-width: 329px) and (min-height: 250px) and (max-height: 271px) { .wx-day:nth-child(n + 4) { display: none; } }
+@container (max-width: 329px) and (min-height: 250px) {
   .wx-main { flex-direction: column; }
   .wx-now { flex: 0 0 auto; }
   .wx-forecast { display: flex; flex: 1; justify-content: space-around; }
@@ -3061,7 +3258,10 @@ body.customize-mode .resize-corner {
 }
 
 .cd-form-row input { color-scheme: dark; }
-[data-theme="solaris"] .cd-form-row input { color-scheme: light; }
+[data-theme="solaris"] .cd-form-row input,
+[data-theme="porcelain"] .cd-form-row input,
+[data-theme="sage"] .cd-form-row input,
+[data-theme="sakura"] .cd-form-row input { color-scheme: light; }
 
 .cd-form-error { font-size: 0.74rem; color: var(--danger); }
 
@@ -3123,6 +3323,7 @@ body.customize-mode .resize-corner {
 .layout-info {
   display: flex;
   flex-direction: column;
+  flex: 1 1 auto;
   min-width: 0;
   gap: 2px;
 }
@@ -3137,9 +3338,25 @@ body.customize-mode .resize-corner {
 
 .layout-meta {
   font-size: 0.68rem;
+  line-height: 1.35;
   color: var(--text-secondary);
-  white-space: nowrap;
+  /* Wrap inside its own column instead of running under the buttons */
+  overflow-wrap: anywhere;
 }
+
+.layout-badge {
+  font-style: normal;
+  font-size: 0.6rem;
+  font-weight: 600;
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  vertical-align: 1px;
+}
+
+.preset-list { max-height: none; }
 
 .layout-actions {
   display: flex;
@@ -3165,3 +3382,542 @@ body.customize-mode .resize-corner {
 .widget-card.free-moving.free-swapping {
   opacity: 0.55;
 }
+
+/* ==========================================================================
+   13. Day & Night World Map Widget
+   ========================================================================== */
+.dn-map {
+  position: relative;
+  overflow: hidden;
+}
+
+.dn-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  cursor: crosshair;
+}
+
+.dn-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.dn-pin {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.dn-pin i {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #8fa3c7;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--card-bg) 80%, transparent);
+}
+
+.dn-pin.dn-day i { background: #ffd36e; }
+.dn-pin.dn-twilight i { background: #f0a36b; }
+
+.dn-pin.dn-you i {
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.dn-label {
+  position: absolute;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+  font-size: 0.62rem;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 6px;
+  color: var(--text-secondary);
+  background: color-mix(in srgb, var(--card-bg) 72%, transparent);
+}
+
+.dn-label b {
+  font-size: 0.7rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.dn-you .dn-label { color: var(--accent); }
+
+.dn-side-r { left: 6px; top: -8px; }
+.dn-side-l { right: 6px; top: -8px; flex-direction: row-reverse; }
+.dn-side-t { left: 0; bottom: 5px; transform: translateX(-50%); }
+.dn-side-b { left: 0; top: 5px; transform: translateX(-50%); }
+
+.dn-tip {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 5px 8px;
+  border-radius: 8px;
+  font-size: 0.68rem;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+
+.dn-tip strong {
+  font-size: 0.74rem;
+  color: var(--text-primary);
+}
+
+/* Tiers: lg = labels · sm = dots only · xs = no header either */
+.worldmap-card[data-dn-tier="sm"] .dn-label,
+.worldmap-card[data-dn-tier="xs"] .dn-label,
+.worldmap-card[data-dn-tier="xs"] .widget-header { display: none; }
+.worldmap-card[data-dn-tier="xs"] { padding: 6px 8px; }
+
+/* ==========================================================================
+   14. World Clock Widget
+   ========================================================================== */
+.wc-body {
+  gap: 6px;
+  overflow: hidden;
+}
+
+.wc-list {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.wc-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.wc-row:last-child { border-bottom: none; }
+
+.wc-place {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.wc-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wc-rel {
+  font-size: 0.66rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.wc-time {
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.wc-night .wc-time { color: var(--text-secondary); }
+
+.wc-del {
+  display: none;
+  border: none;
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.75rem;
+  padding: 2px 4px;
+  border-radius: 6px;
+}
+
+.wc-del:hover { color: var(--danger); background: color-mix(in srgb, var(--danger) 14%, transparent); }
+.worldclock-card[data-wc-editing] .wc-del { display: inline-block; }
+
+.wc-form { flex-shrink: 0; }
+.wc-add-row { display: flex; gap: 6px; }
+.wc-add-row .input-glass { flex: 1; min-width: 0; }
+.wc-error { font-size: 0.7rem; color: var(--danger); margin-top: 4px; }
+.wc-empty { font-size: 0.76rem; color: var(--text-secondary); padding: 6px 0; }
+
+.worldclock-card[data-wc-tier="sm"] .wc-rel,
+.worldclock-card[data-wc-tier="xs"] .wc-rel,
+.worldclock-card[data-wc-tier="xs"]:not([data-wc-editing]) .widget-header { display: none; }
+.worldclock-card[data-wc-tier="sm"] .wc-row,
+.worldclock-card[data-wc-tier="xs"] .wc-row { padding: 4px 1px; }
+.worldclock-card[data-wc-tier="sm"] .wc-name,
+.worldclock-card[data-wc-tier="xs"] .wc-name { font-size: 0.76rem; font-weight: 500; color: var(--text-secondary); }
+.worldclock-card[data-wc-tier="sm"] .wc-time,
+.worldclock-card[data-wc-tier="xs"] .wc-time { font-size: 0.92rem; }
+.worldclock-card[data-wc-tier="xs"] { padding: 8px 10px; }
+
+/* ==========================================================================
+   15. Year Progress Widget (live % + month bars)
+   ========================================================================== */
+.yp-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  overflow: hidden;
+  container-type: size;
+}
+
+.yp-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.yp-pct {
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.yp-pct b {
+  font-size: clamp(1.6rem, min(16cqw, 34cqh), 3rem);
+  font-weight: 700;
+}
+
+.yp-pct span {
+  font-size: clamp(0.95rem, min(8cqw, 18cqh), 1.6rem);
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  letter-spacing: 0;
+}
+
+.yp-pct em {
+  font-style: normal;
+  font-size: clamp(0.95rem, min(8cqw, 18cqh), 1.6rem);
+  font-weight: 600;
+  margin-left: 1px;
+}
+
+.yp-left {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.yp-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-height: 0;
+  max-height: 72px;
+}
+
+.yp-months {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+  flex: 1;
+  min-height: 14px;
+}
+
+.yp-m {
+  position: relative;
+  border-radius: 3px;
+  background: var(--surface-hover);
+  overflow: hidden;
+}
+
+.yp-m i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  background: color-mix(in srgb, var(--text-primary) 82%, transparent);
+  transition: height 0.6s ease;
+}
+
+.yp-m.current i { background: var(--accent); }
+
+.yp-labels {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+  font-size: 0.6rem;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.yp-labels .current { color: var(--accent); font-weight: 700; }
+
+/* Wide & short (e.g. a strip): number on the left, bars on the right */
+.yearprogress-card[data-yp-wide] .yp-body {
+  flex-direction: row;
+  align-items: stretch;
+  gap: 16px;
+}
+.yearprogress-card[data-yp-wide] .yp-head {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+}
+.yearprogress-card[data-yp-wide] .yp-pct b { font-size: clamp(1.4rem, 52cqh, 2.6rem); }
+.yearprogress-card[data-yp-wide] .yp-pct span,
+.yearprogress-card[data-yp-wide] .yp-pct em { font-size: clamp(0.85rem, 26cqh, 1.35rem); }
+.yearprogress-card[data-yp-wide] .yp-chart { max-height: none; justify-content: center; }
+
+/* Tiers */
+.yearprogress-card[data-yp-tier="sm"] .widget-header,
+.yearprogress-card[data-yp-tier="sm"]:not([data-yp-wide]) .yp-labels,
+.yearprogress-card[data-yp-tier="xs"] .widget-header,
+.yearprogress-card[data-yp-tier="xs"] .yp-left,
+.yearprogress-card[data-yp-tier="xs"] .yp-chart { display: none; }
+.yearprogress-card[data-yp-tier="sm"],
+.yearprogress-card[data-yp-tier="xs"] { padding: 10px 13px; }
+.yearprogress-card[data-yp-tier="xs"] .yp-body { justify-content: center; }
+.yearprogress-card[data-yp-tier="xs"] .yp-head { justify-content: center; }
+.yearprogress-card[data-yp-tier="xs"] .yp-pct b { font-size: clamp(1.1rem, min(26cqw, 60cqh), 2.6rem); }
+.yearprogress-card[data-yp-tier="xs"] .yp-pct span,
+.yearprogress-card[data-yp-tier="xs"] .yp-pct em { font-size: clamp(0.8rem, min(13cqw, 30cqh), 1.3rem); }
+
+/* ==========================================================================
+   16. Moon Phase Widget
+   ========================================================================== */
+.moon-body {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  overflow: hidden;
+  container-type: size;
+}
+
+.moon-svg {
+  flex-shrink: 0;
+  width: min(46cqw, 100cqh);
+  height: min(46cqw, 100cqh);
+  max-width: 132px;
+  max-height: 132px;
+}
+
+.moon-dark { fill: color-mix(in srgb, var(--text-primary) 9%, transparent); }
+.moon-lit { filter: drop-shadow(0 0 6px rgba(255, 248, 225, 0.25)); }
+.moon-maria circle { fill: #8f8a7e; opacity: 0.16; }
+.moon-rim { fill: none; stroke: var(--card-border); stroke-width: 1; }
+
+/* Light themes: the Moon card becomes a small patch of night sky (dark, with
+   faint stars) so the moon looks like it does in the real sky. Only this
+   card changes; its text switches to light colours to stay readable. */
+:root[data-tone="light"] .moon-card {
+  --text-primary: #f1f5f9;
+  --text-secondary: #a3aec4;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --card-border-hover: rgba(255, 255, 255, 0.18);
+  --surface-subtle: rgba(255, 255, 255, 0.05);
+  --surface-hover: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  border-color: rgba(15, 23, 42, 0.12);
+  background:
+    radial-gradient(circle at 12% 24%, rgba(255, 255, 255, 0.75) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 34% 12%, rgba(255, 255, 255, 0.55) 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 58% 18%, rgba(255, 255, 255, 0.65) 0 1.1px, transparent 1.7px),
+    radial-gradient(circle at 82% 28%, rgba(255, 255, 255, 0.8) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 93% 64%, rgba(255, 255, 255, 0.6) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 70% 86%, rgba(255, 255, 255, 0.5) 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 46% 74%, rgba(255, 255, 255, 0.45) 0 0.7px, transparent 1.3px),
+    radial-gradient(circle at 22% 88%, rgba(255, 255, 255, 0.6) 0 0.9px, transparent 1.5px),
+    radial-gradient(circle at 6% 58%, rgba(255, 255, 255, 0.5) 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 64% 50%, rgba(255, 255, 255, 0.35) 0 0.6px, transparent 1.2px),
+    linear-gradient(165deg, var(--moon-sky-top, #131b31) 0%, var(--moon-sky-bottom, #0d1224) 100%);
+}
+
+/* Each light theme nudges the navy night sky only slightly toward its own
+   hue, so it still reads as a natural night sky. Cool White uses the plain navy. */
+[data-theme="solaris"] .moon-card { --moon-sky-top: #1a1b2f; --moon-sky-bottom: #121222; } /* a touch warmer */
+[data-theme="sage"] .moon-card { --moon-sky-top: #12202f; --moon-sky-bottom: #0c1522; }    /* a touch of green */
+[data-theme="sakura"] .moon-card { --moon-sky-top: #1a1931; --moon-sky-bottom: #121024; }  /* a touch of plum */
+
+:root[data-tone="light"] .moon-card:hover {
+  border-color: rgba(15, 23, 42, 0.22);
+}
+
+.moon-info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.moon-name {
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.moon-illum {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.moon-next {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.moon-next span {
+  display: inline-block;
+  min-width: 30px;
+  color: var(--text-secondary);
+}
+
+.moon-next em {
+  font-style: normal;
+  color: var(--text-secondary);
+}
+
+/* Narrow & tall: moon above the text */
+.moon-card[data-moon-stack] .moon-body {
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+.moon-card[data-moon-stack] .moon-svg { width: min(80cqw, 62cqh); height: min(80cqw, 62cqh); }
+.moon-card[data-moon-stack] .moon-info { align-items: center; }
+
+.moon-card[data-moon-tier="sm"] .moon-age,
+.moon-card[data-moon-tier="sm"] .moon-next,
+.moon-card[data-moon-tier="sm"] .widget-header,
+.moon-card[data-moon-tier="xs"] .widget-header,
+.moon-card[data-moon-tier="xs"] .moon-info { display: none; }
+.moon-card[data-moon-tier="xs"] { padding: 8px; }
+.moon-card[data-moon-tier="xs"] .moon-body { justify-content: center; }
+.moon-card[data-moon-tier="xs"] .moon-svg { width: min(90cqw, 92cqh); height: min(90cqw, 92cqh); }
+.moon-card[data-moon-tier="sm"]:not([data-moon-stack]) .moon-svg { width: min(42cqw, 92cqh); height: min(42cqw, 92cqh); }
+
+/* ==========================================================================
+   17. Battery & Network Widget
+   ========================================================================== */
+.bat-body {
+  justify-content: center;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.bat-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bat-svg {
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.bat-shell { fill: none; stroke: var(--text-secondary); stroke-width: 1.6; }
+.bat-cap { fill: var(--text-secondary); }
+.bat-fill { fill: var(--success); transition: width 0.6s ease; }
+.bat-bolt { fill: var(--text-primary); stroke: var(--card-bg); stroke-width: 1; }
+.battery-card[data-bat-level="mid"] .bat-fill { fill: var(--warning); }
+.battery-card[data-bat-level="low"] .bat-fill { fill: var(--danger); }
+.battery-card[data-bat-level="charging"] .bat-fill { fill: var(--accent); }
+
+.bat-pct {
+  font-size: 1.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.bat-state {
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.net-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.net-label { font-weight: 600; }
+
+.net-detail {
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.net-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--success);
+  box-shadow: 0 0 6px color-mix(in srgb, var(--success) 60%, transparent);
+}
+
+.net-dot.offline { background: var(--danger); box-shadow: 0 0 6px color-mix(in srgb, var(--danger) 60%, transparent); }
+.battery-card[data-offline] .net-label { color: var(--danger); }
+
+.battery-card[data-bat-tier="sm"] .net-row,
+.battery-card[data-bat-tier="xs"] .net-row,
+.battery-card[data-bat-tier="xs"] .bat-state,
+.battery-card[data-bat-tier="xs"] .bat-svg { display: none; }
+.battery-card[data-bat-tier="sm"] .bat-pct { font-size: 1.35rem; }
+.battery-card[data-bat-tier="xs"] .widget-header { margin-bottom: 2px; }
+.battery-card[data-bat-tier="xs"] .bat-main { justify-content: center; }
+.battery-card[data-bat-tier="xs"] .bat-pct { font-size: 1.5rem; }
+.battery-card[data-bat-tier="xs"] { padding: 8px 10px; }
+
+.moon-card[data-moon-tier="sm"] .moon-name {
+  font-size: 0.8rem;
+  white-space: normal;
+  line-height: 1.2;
+}
+.moon-card[data-moon-tier="sm"] .moon-body { gap: 10px; }
+
+.worldclock-card .widget-title { white-space: nowrap; }

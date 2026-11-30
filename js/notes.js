@@ -26,9 +26,10 @@ export function initNotes() {
     return notesData.items.find((n) => n.id === notesData.activeId) || notesData.items[0];
   }
 
+  // Lowest free number, so deleting notes doesn't make names keep growing
   function nextNoteTitle() {
     const existing = new Set(notesData.items.map((n) => n.title));
-    let n = notesData.items.length + 1;
+    let n = 1;
     while (existing.has(`Note ${n}`)) n++;
     return `Note ${n}`;
   }
@@ -87,10 +88,45 @@ export function initNotes() {
 
   tabsEl.addEventListener('click', async (e) => {
     const btn = e.target.closest('.note-tab');
-    if (!btn) return;
+    if (!btn || btn.dataset.noteId === notesData.activeId) return;
     notesData.activeId = btn.dataset.noteId;
     await persistNow();
     render();
+  });
+
+  // Double-click a tab to rename it (Enter saves, Esc cancels)
+  tabsEl.addEventListener('dblclick', (e) => {
+    const btn = e.target.closest('.note-tab');
+    if (!btn) return;
+    const note = notesData.items.find((n) => n.id === btn.dataset.noteId);
+    if (!note) return;
+
+    const input = document.createElement('input');
+    input.className = 'note-tab-input';
+    input.value = note.title;
+    input.maxLength = 24;
+    input.size = Math.max(4, note.title.length);
+    btn.replaceWith(input);
+    input.focus();
+    input.select();
+
+    let done = false;
+    const finish = async (save) => {
+      if (done) return;
+      done = true;
+      const title = input.value.trim();
+      if (save && title && title !== note.title) {
+        note.title = title;
+        await persistNow();
+      }
+      render();
+    };
+    input.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter') finish(true);
+      else if (ev.key === 'Escape') finish(false);
+    });
+    input.addEventListener('input', () => { input.size = Math.max(4, input.value.length); });
+    input.addEventListener('blur', () => finish(true));
   });
 
   document.addEventListener('visibilitychange', () => {
@@ -104,7 +140,7 @@ export function initNotes() {
     tabsEl.innerHTML = notesData.items
       .map(
         (n) =>
-          `<button type="button" class="note-tab ${n.id === active.id ? 'active' : ''}" data-note-id="${escapeHtml(n.id)}">${escapeHtml(n.title)}</button>`
+          `<button type="button" class="note-tab ${n.id === active.id ? 'active' : ''}" data-note-id="${escapeHtml(n.id)}" title="Double-click to rename">${escapeHtml(n.title)}</button>`
       )
       .join('');
 

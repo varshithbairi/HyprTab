@@ -80,7 +80,10 @@ async function recordTime(domain, seconds) {
   await chrome.storage.local.set({ [STORAGE_KEY_ACTIVITY]: log });
 }
 
-async function recordVisit(domain) {
+// pageUrl: the real address that was loaded. Chrome's favicon cache is keyed by
+// visited page URLs, so the widget needs one (e.g. https://www.google.com/...)
+// rather than the bare domain to find the site's icon.
+async function recordVisit(domain, pageUrl) {
   if (!domain) return;
   const dayKey = getTodayKey();
   const res = await chrome.storage.local.get(STORAGE_KEY_ACTIVITY);
@@ -91,6 +94,7 @@ async function recordVisit(domain) {
   }
   log[dayKey][domain].visits += 1;
   log[dayKey][domain].lastVisit = Date.now();
+  if (pageUrl) log[dayKey][domain].page = pageUrl;
   pruneOldDays(log);
   await chrome.storage.local.set({ [STORAGE_KEY_ACTIVITY]: log });
 }
@@ -193,7 +197,8 @@ chrome.tabs.onUpdated.addListener((_tabId, changeInfo, tab) => {
   if (changeInfo.status === 'complete' && tab.url) {
     const domain = extractDomain(tab.url);
     if (domain) {
-      enqueueActivity(() => recordVisit(domain));
+      const pageUrl = tab.url.split('#')[0];
+      enqueueActivity(() => recordVisit(domain, pageUrl));
     }
     if (tab.active) {
       syncActiveTab();

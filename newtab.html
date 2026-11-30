@@ -358,6 +358,137 @@
         </div>
         <div id="cd-body" class="widget-body cd-body"></div>
       </section>
+
+      <!-- Day & Night World Map Widget -->
+      <section class="widget-card worldmap-card" data-widget-id="worldmap">
+        <div class="widget-header">
+          <div class="widget-title">
+            <span class="title-icon">◐</span> Day &amp; Night
+          </div>
+          <div class="widget-actions">
+            <span id="dn-utc" class="meta-tag">UTC --:--</span>
+          </div>
+        </div>
+        <div id="dn-map" class="widget-body dn-map">
+          <canvas id="dn-canvas" class="dn-canvas"></canvas>
+          <div id="dn-labels" class="dn-labels" aria-hidden="true"></div>
+          <div id="dn-tip" class="dn-tip hidden"></div>
+        </div>
+      </section>
+
+      <!-- World Clock Widget -->
+      <section class="widget-card worldclock-card" data-widget-id="worldclock">
+        <div class="widget-header">
+          <div class="widget-title">
+            <span class="title-icon">◴</span> World Clock
+          </div>
+          <div class="widget-actions">
+            <button id="btn-wc-edit" class="pill-btn" type="button">Edit</button>
+          </div>
+        </div>
+        <div class="widget-body wc-body">
+          <div id="wc-list" class="wc-list"></div>
+          <form id="wc-form" class="wc-form hidden" autocomplete="off">
+            <div class="wc-add-row">
+              <input id="wc-input" class="input-glass" type="text" list="wc-options" placeholder="Add a city…" maxlength="40" />
+              <button type="submit" class="btn-accent-sm">Add</button>
+            </div>
+            <datalist id="wc-options"></datalist>
+            <p id="wc-error" class="wc-error hidden"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Year Progress Widget -->
+      <section class="widget-card yearprogress-card" data-widget-id="yearprogress">
+        <div class="widget-header">
+          <div class="widget-title">
+            <span class="title-icon">▚</span> Year Progress
+          </div>
+          <div class="widget-actions">
+            <span id="yp-year" class="meta-tag">----</span>
+          </div>
+        </div>
+        <div class="widget-body yp-body">
+          <div class="yp-head">
+            <div id="yp-pct" class="yp-pct"><b>--</b><span></span><em>%</em></div>
+            <div id="yp-left" class="yp-left"></div>
+          </div>
+          <div class="yp-chart">
+            <div id="yp-months" class="yp-months" aria-hidden="true"></div>
+            <div id="yp-labels" class="yp-labels" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Moon Phase Widget -->
+      <section class="widget-card moon-card" data-widget-id="moon">
+        <div class="widget-header">
+          <div class="widget-title">
+            <span class="title-icon">☾</span> Moon
+          </div>
+        </div>
+        <div class="widget-body moon-body">
+          <svg class="moon-svg" viewBox="-50 -50 100 100" aria-hidden="true">
+            <defs>
+              <radialGradient id="moon-shade" cx="35%" cy="35%" r="75%">
+                <stop offset="0" stop-color="#fbfaf6" />
+                <stop offset="1" stop-color="#cfcbc0" />
+              </radialGradient>
+              <clipPath id="moon-clip"><circle r="46" /></clipPath>
+            </defs>
+            <circle class="moon-dark" r="46" />
+            <g id="moon-disc">
+              <path id="moon-lit" class="moon-lit" d="" fill="url(#moon-shade)" />
+            </g>
+            <g class="moon-maria" clip-path="url(#moon-clip)">
+              <circle cx="-12" cy="-14" r="11" />
+              <circle cx="10" cy="-20" r="7" />
+              <circle cx="14" cy="4" r="9" />
+              <circle cx="-6" cy="12" r="6" />
+              <circle cx="-20" cy="6" r="5" />
+              <circle cx="4" cy="26" r="4" />
+            </g>
+            <circle class="moon-rim" r="46" />
+          </svg>
+          <div class="moon-info">
+            <div id="moon-name" class="moon-name">—</div>
+            <div id="moon-illum" class="moon-illum"></div>
+            <div class="moon-next">
+              <div id="moon-full"></div>
+              <div id="moon-new"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Battery & Network Widget -->
+      <section class="widget-card battery-card" data-widget-id="battery">
+        <div class="widget-header">
+          <div class="widget-title">
+            <span class="title-icon">▭</span> Battery
+          </div>
+          <div class="widget-actions">
+            <span id="net-dot" class="net-dot" title="Network status"></span>
+          </div>
+        </div>
+        <div class="widget-body bat-body">
+          <div class="bat-main">
+            <svg class="bat-svg" viewBox="0 0 44 24" aria-hidden="true">
+              <rect class="bat-shell" x="1" y="2" width="38" height="20" rx="5" />
+              <rect class="bat-cap" x="40.5" y="8.5" width="2.5" height="7" rx="1.2" />
+              <rect id="bat-fill" class="bat-fill" x="3" y="4" width="0" height="16" rx="3" />
+              <path id="bat-bolt" class="bat-bolt" d="M22 5 L15 13.5 H20 L18 19 L25 10.5 H20 Z" style="display:none" />
+            </svg>
+            <span id="bat-pct" class="bat-pct">—</span>
+          </div>
+          <div id="bat-state" class="bat-state"></div>
+          <div class="net-row">
+            <span id="net-label" class="net-label">Online</span>
+            <span id="net-detail" class="net-detail"></span>
+          </div>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -428,6 +559,11 @@
 
       <div id="panel-layouts" class="drawer-section-group hidden">
         <div class="drawer-section">
+          <h3>Presets</h3>
+          <div id="preset-list" class="layout-list preset-list"></div>
+          <p class="layout-hint">Every widget gets enough room to show everything — the page scrolls if needed.</p>
+        </div>
+        <div class="drawer-section">
           <h3>Save current layout</h3>
           <form id="layout-save-form" class="layout-save-row">
             <input id="layout-name" class="input-glass" type="text" maxlength="40" placeholder="e.g. Study setup" autocomplete="off" required />
@@ -438,9 +574,6 @@
         <div class="drawer-section">
           <h3>Saved layouts</h3>
           <div id="layout-list" class="layout-list"></div>
-        </div>
-        <div class="drawer-section">
-          <button id="btn-layout-default" class="btn-ghost-sm layout-default-btn" type="button">↺ Restore default layout</button>
         </div>
       </div>
 

@@ -12,6 +12,11 @@ export const WORKSPACE_IDS = [
   'weather',
   'calendar',
   'countdown',
+  'worldmap',
+  'worldclock',
+  'yearprogress',
+  'moon',
+  'battery',
   'activity',
   'notes',
   'todos'
@@ -28,6 +33,11 @@ export const WIDGET_LABELS = {
   weather: 'Weather',
   calendar: 'Calendar',
   countdown: 'Countdown',
+  worldmap: 'Day & Night',
+  worldclock: 'World Clock',
+  yearprogress: 'Year Progress',
+  moon: 'Moon Phase',
+  battery: 'Battery & Network',
   activity: 'Browser Activity',
   notes: 'Notes',
   todos: 'To-Do List'
@@ -54,9 +64,14 @@ export const TILE_LIMITS = {
   weather: { minW: 0.12, minH: 90 },
   calendar: { minW: 0.12, minH: 110 },
   countdown: { minW: 0.12, minH: 96 },
+  worldmap: { minW: 0.12, minH: 80 },
+  worldclock: { minW: 0.08, minH: 70 },
+  yearprogress: { minW: 0.07, minH: 70 },
+  moon: { minW: 0.07, minH: 70 },
+  battery: { minW: 0.07, minH: 64 },
   activity: { minW: 0.20, minH: 160 },
-  notes: { minW: 0.16, minH: 128 },
-  todos: { minW: 0.16, minH: 140 }
+  notes: { minW: 0.12, minH: 128 },
+  todos: { minW: 0.12, minH: 140 }
 };
 
 export const LAYOUT_VERSION = 11;
@@ -78,39 +93,200 @@ export function clamp(v, min, max) {
 //   ├ activity ─┬─ notes ─┬─ todos ─┬──── quick links ──────┤
 //   │           │         │         ├─ photo ─┬─ countdown ─┤
 //   └───────────┴─────────┴─────────┴─────────┴─────────────┘
-export function createDefaultDwindleTiles(stageH = 650) {
-  const usable = Math.max(620, Math.round(stageH));
-  const topBarH = 88;
-  const rem = usable - topBarH;
-  const midH = clamp(Math.round(rem * 0.32), 184, 230);
-  const botH = Math.max(360, rem - midH);
-  const qlH = clamp(Math.round(botH * 0.42), 150, 260);
-  const y1 = topBarH;
-  const y2 = topBarH + midH;
+// Layout presets. Each is a stack of rows; a row has a fixed pixel height and
+// widgets sharing its width. Sizes are chosen so every widget shows all of its
+// information (no compact tiers) — presets don't squeeze into one screen, the
+// page simply scrolls. Widgets a preset leaves out stay hidden.
+export const LAYOUT_PRESETS = [
+  // Exact layouts designed by hand (positions as saved; x/w = fraction of
+  // width, y/h = px). `mode` is the mode they were designed in.
+  {
+    id: 'everything',
+    name: 'Everything 1',
+    description: 'All widgets · Snap layout',
+    mode: 'snap',
+    tiles: {
+      bookmarks: { x: 0, y: 0, w: 0.4984831686638174, h: 95 },
+      search: { x: 0.4984831686638174, y: 0, w: 0.3771373350748383, h: 95 },
+      analog: { x: 0.8756205037386557, y: 0, w: 0.12437949626134426, h: 175 },
+      clock: { x: 0, y: 95, w: 0.15237175694979757, h: 226 },
+      weather: { x: 0.15237175694979757, y: 95, w: 0.3130170934624801, h: 226 },
+      calendar: { x: 0.4653888504122777, y: 95, w: 0.15512961680409254, h: 226 },
+      telemetry: { x: 0.6205184672163702, y: 95, w: 0.2551020365222855, h: 197 },
+      battery: { x: 0.8756205037386557, y: 175, w: 0.12437949626134426, h: 117 },
+      quicklinks: { x: 0.6205184672163702, y: 292, w: 0.3794815327836298, h: 152 },
+      worldclock: { x: 0, y: 321, w: 0.2054605591449759, h: 168 },
+      activity: { x: 0.2054605591449759, y: 321, w: 0.2930226095188415, h: 333 },
+      yearprogress: { x: 0.4984831686638174, y: 321, w: 0.12203529855255281, h: 123 },
+      todos: { x: 0.4984831686638174, y: 444, w: 0.25854936134015427, h: 331 },
+      worldmap: { x: 0.7570325300039716, y: 444, w: 0.24296746999602833, h: 237 },
+      moon: { x: 0, y: 489, w: 0.2054605591449759, h: 165 },
+      notes: { x: 0, y: 654, w: 0.4984831686638174, h: 366 },
+      countdown: { x: 0.7570325300039716, y: 681, w: 0.24296746999602833, h: 339 },
+      photo: { x: 0.4984831686638174, y: 775, w: 0.25854936134015427, h: 245 }
+    }
+  },
+  {
+    id: 'everything-2',
+    name: 'Everything 2',
+    description: 'All widgets · Snap layout',
+    mode: 'snap',
+    isDefault: true,
+    tiles: {
+      bookmarks: { x: 0, y: 0, w: 0.64, h: 100 },
+      search: { x: 0.64, y: 0, w: 0.36, h: 100 },
+      clock: { x: 0, y: 100, w: 0.17, h: 262 },
+      worldclock: { x: 0.17, y: 100, w: 0.19789852981191122, h: 262 },
+      weather: { x: 0.36789852981191123, y: 100, w: 0.3000551184820122, h: 262 },
+      calendar: { x: 0.6679536482939235, y: 100, w: 0.1720904801569678, h: 262 },
+      analog: { x: 0.8400441284508913, y: 100, w: 0.1599558715491087, h: 262 },
+      worldmap: { x: 0, y: 362, w: 0.42140099415259313, h: 369 },
+      quicklinks: { x: 0.42140099415259313, y: 362, w: 0.43022617935161844, h: 168 },
+      battery: { x: 0.8516271735042116, y: 362, w: 0.14837282649578842, h: 168 },
+      telemetry: { x: 0.42140099415259313, y: 530, w: 0.32859900584740687, h: 201 },
+      moon: { x: 0.75, y: 530, w: 0.25, h: 201 },
+      activity: { x: 0, y: 731, w: 0.43, h: 396 },
+      notes: { x: 0.43, y: 731, w: 0.32, h: 396 },
+      todos: { x: 0.75, y: 731, w: 0.25000000000000006, h: 396 },
+      countdown: { x: 0, y: 1127, w: 0.6194153401072929, h: 401 },
+      yearprogress: { x: 0.6194153401072929, y: 1127, w: 0.38058465989270707, h: 113 },
+      photo: { x: 0.6194153401072929, y: 1240, w: 0.38058465989270707, h: 288 }
+    }
+  },
+  {
+    id: 'essentials',
+    name: 'Essentials',
+    description: 'Clock, weather, calendar, links, notes and to-dos',
+    rows: [
+      { h: 96, tiles: [['bookmarks', 0.64], ['search', 0.36]] },
+      { h: 250, tiles: [['clock', 0.22], ['weather', 0.3], ['calendar', 0.2], ['quicklinks', 0.28]] },
+      { h: 360, tiles: [['notes', 0.55], ['todos', 0.45]] }
+    ]
+  },
+  {
+    id: 'focus',
+    name: 'Focus',
+    description: 'Countdown, year progress, to-dos and notes for study',
+    rows: [
+      { h: 96, tiles: [['bookmarks', 0.6], ['search', 0.4]] },
+      { h: 250, tiles: [['clock', 0.22], ['countdown', 0.26], ['calendar', 0.2], ['yearprogress', 0.32]] },
+      { h: 380, tiles: [['todos', 0.34], ['notes', 0.42], ['quicklinks', 0.24]] }
+    ]
+  },
+  {
+    id: 'dashboard',
+    name: 'Dashboard',
+    description: 'System, battery, world map, clocks and activity',
+    rows: [
+      { h: 96, tiles: [['bookmarks', 0.64], ['search', 0.36]] },
+      { h: 250, tiles: [['analog', 0.13], ['clock', 0.16], ['weather', 0.28], ['telemetry', 0.23], ['battery', 0.2]] },
+      { h: 320, tiles: [['worldmap', 0.42], ['worldclock', 0.19], ['moon', 0.17], ['activity', 0.22]] }
+    ]
+  }
+];
 
-  return {
-    bookmarks: { x: 0, y: 0, w: 0.64, h: topBarH },
-    search: { x: 0.64, y: 0, w: 0.36, h: topBarH },
+// Card size (px) at which each widget shows all of its information
+// (measured from each widget's size tiers). Presets never go below these.
+export const WIDGET_FULL_SIZE = {
+  bookmarks: [300, 88], search: [300, 88], clock: [230, 200], analog: [170, 200], weather: [362, 236],
+  calendar: [230, 240], telemetry: [300, 200], worldclock: [240, 220], quicklinks: [300, 180],
+  photo: [260, 240], countdown: [280, 230], worldmap: [350, 240], yearprogress: [220, 170],
+  moon: [260, 150], battery: [210, 150], activity: [300, 300], notes: [280, 280], todos: [260, 280]
+};
+const PRESET_GAP = TILE_GAP; // gap between cards
 
-    clock: { x: 0, y: y1, w: 0.17, h: midH },
-    analog: { x: 0.17, y: y1, w: 0.11, h: midH },
-    weather: { x: 0.28, y: y1, w: 0.28, h: midH },
-    calendar: { x: 0.56, y: y1, w: 0.17, h: midH },
-    telemetry: { x: 0.73, y: y1, w: 0.27, h: midH },
+// Snap tiles for a preset at a given stage width (x/w = fraction, y/h = px).
+// Each row gives every widget at least its full-info width and shares the
+// rest by the preset's proportions; a row that can't fit wraps onto another
+// row instead of squeezing widgets.
+export function buildPresetTiles(preset, stageW = 1392) {
+  const W = Math.max(600, stageW);
+  const needW = (id) => (WIDGET_FULL_SIZE[id]?.[0] ?? 200) + PRESET_GAP;
+  const needH = (id) => (WIDGET_FULL_SIZE[id]?.[1] ?? 150) + PRESET_GAP;
 
-    activity: { x: 0, y: y2, w: 0.25, h: botH },
-    notes: { x: 0.25, y: y2, w: 0.22, h: botH },
-    todos: { x: 0.47, y: y2, w: 0.19, h: botH },
-    quicklinks: { x: 0.66, y: y2, w: 0.34, h: qlH },
-    photo: { x: 0.66, y: y2 + qlH, w: 0.15, h: botH - qlH },
-    countdown: { x: 0.81, y: y2 + qlH, w: 0.19, h: botH - qlH }
-  };
+  // Split a row that doesn't fit into the fewest balanced rows (5 widgets
+  // become 3 + 2, never 4 + 1), so no widget ends up stretched alone
+  const fits = (list) => list.reduce((sum, [id]) => sum + needW(id), 0) <= W;
+  const rows = [];
+  for (const row of preset.rows) {
+    const n = row.tiles.length;
+    for (let k = 1; k <= n; k++) {
+      const size = Math.ceil(n / k);
+      const chunks = [];
+      for (let i = 0; i < n; i += size) chunks.push(row.tiles.slice(i, i + size));
+      if (chunks.every(fits) || k === n) {
+        for (const tilesInRow of chunks) rows.push({ h: row.h, tiles: tilesInRow });
+        break;
+      }
+    }
+  }
+
+  const tiles = {};
+  let y = 0;
+  for (const row of rows) {
+    // Water-fill: proportional widths, but never below a widget's full width
+    const px = new Map();
+    let free = row.tiles.slice();
+    let room = W;
+    for (let guard = 0; guard < row.tiles.length; guard++) {
+      const weight = free.reduce((sum, [, w]) => sum + w, 0);
+      const short = free.filter(([id, w]) => (w / weight) * room < needW(id));
+      if (!short.length) break;
+      for (const [id] of short) {
+        px.set(id, needW(id));
+        room -= needW(id);
+      }
+      free = free.filter((t) => !short.includes(t));
+    }
+    const weight = free.reduce((sum, [, w]) => sum + w, 0);
+    for (const [id, w] of free) px.set(id, (w / weight) * room);
+
+    const h = Math.max(row.h, ...row.tiles.map(([id]) => needH(id)));
+    let x = 0;
+    row.tiles.forEach(([id], i) => {
+      // Last tile takes the remainder so rounding never leaves a sliver
+      const frac = i === row.tiles.length - 1 ? 1 - x : px.get(id) / W;
+      tiles[id] = { x, y, w: frac, h };
+      x += frac;
+    });
+    y += h;
+  }
+  return tiles;
+}
+
+export const DEFAULT_PRESET = LAYOUT_PRESETS.find((p) => p.isDefault) || LAYOUT_PRESETS[0];
+
+export function presetWidgetCount(preset) {
+  return preset.tiles ? Object.keys(preset.tiles).length : preset.rows.reduce((n, r) => n + r.tiles.length, 0);
+}
+
+// Everything needed to apply a preset: Snap tiles, Free positions, and the
+// mode it was designed in (null = keep the current mode)
+export function presetLayout(preset, stageW = 1392) {
+  if (!preset.tiles) {
+    const tiles = buildPresetTiles(preset, stageW);
+    const free = {};
+    for (const [id, r] of Object.entries(tiles)) free[id] = { ...r, visible: true };
+    return { tilingMode: null, dwindleTiles: tiles, freeLayout: free };
+  }
+  const free = {};
+  for (const [id, r] of Object.entries(preset.tiles)) free[id] = { x: r.x, y: r.y, w: r.w, h: r.h, visible: true };
+  const dwindleTiles =
+    preset.mode === 'free'
+      ? freeToSnapTiles(Object.entries(preset.tiles).map(([id, r]) => ({ id, ...r })), stageW)
+      : cloneTiles(preset.tiles);
+  return { tilingMode: preset.mode !== 'free', dwindleTiles, freeLayout: free };
+}
+
+// The default layout is the default preset
+export function createDefaultDwindleTiles(_stageH, stageW) {
+  return presetLayout(DEFAULT_PRESET, stageW).dwindleTiles;
 }
 
 // Free Canvas starts from the same arrangement (same units), all visible
-export function createDefaultFreeLayout(stageH = 650) {
+export function createDefaultFreeLayout(stageH = 650, stageW) {
   const out = {};
-  for (const [id, r] of Object.entries(createDefaultDwindleTiles(stageH))) {
+  for (const [id, r] of Object.entries(createDefaultDwindleTiles(stageH, stageW))) {
     out[id] = { ...r, visible: true };
   }
   return out;
@@ -660,6 +836,87 @@ export function repairDwindleTiles(tilesMap, baseStageH = 650) {
   const minRoot = getBspMinSize(tree);
   const totalPx = Math.max(Math.round(maxY), minRoot.minH);
   return computePixelBspRects(tree, { x: 0, y: 0, w: 1, h: totalPx });
+}
+
+// Free → Snap with as little change as possible. Snap needs widgets to tile
+// the page with no gaps or overlaps, so: (1) line up edges that are within a
+// few pixels of each other, (2) grow each widget into the gaps around it.
+// Only if a gap is left that no widget can fill do we fall back to rebuilding
+// the layout as a split tree.
+export function freeToSnapTiles(items, stageW = 1200, tolPx = 24) {
+  if (!items.length) return {};
+  const W = Math.max(1, stageW);
+  const minTop = Math.min(...items.map((i) => i.y));
+  const rects = items.map((i) => ({
+    id: i.id,
+    l: clamp(i.x * W, 0, W),
+    r: clamp((i.x + i.w) * W, 0, W),
+    t: i.y - minTop,
+    b: i.y + i.h - minTop
+  }));
+
+  const overlapY = (a, b) => Math.min(a.b, b.b) - Math.max(a.t, b.t) > 0.5;
+  const overlapX = (a, b) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > 0.5;
+  const isTiling = () => {
+    const H = Math.max(...rects.map((r) => r.b));
+    const area = rects.reduce((sum, r) => sum + (r.r - r.l) * (r.b - r.t), 0);
+    const overlapping = rects.some((a, i) => rects.some((b, j) => j > i && overlapX(a, b) && overlapY(a, b)));
+    return !overlapping && Math.abs(area - W * H) < W * 2;
+  };
+  const toTiles = () => {
+    const out = {};
+    for (const r of rects) out[r.id] = { x: r.l / W, y: Math.round(r.t), w: (r.r - r.l) / W, h: Math.round(r.b - r.t) };
+    return out;
+  };
+
+  // Already gap-free and overlap-free (e.g. it came from Snap): keep it exactly
+  if (isTiling()) return toTiles();
+
+  // 1. Line up nearby edges (chain-clustered; page edges win)
+  const snapAxis = (lo, hi, anchors) => {
+    const vals = [...new Set([...anchors, ...rects.flatMap((r) => [r[lo], r[hi]])])].sort((a, b) => a - b);
+    const groups = [];
+    for (const v of vals) {
+      const g = groups[groups.length - 1];
+      if (g && v - g[g.length - 1] <= tolPx) g.push(v);
+      else groups.push([v]);
+    }
+    const rep = new Map();
+    for (const g of groups) {
+      const anchor = anchors.find((a) => g.includes(a));
+      const value = anchor ?? Math.round(g.reduce((sum, v) => sum + v, 0) / g.length);
+      for (const v of g) rep.set(v, value);
+    }
+    for (const r of rects) {
+      const nlo = rep.get(r[lo]);
+      const nhi = rep.get(r[hi]);
+      if (nhi - nlo >= 40) {
+        r[lo] = nlo;
+        r[hi] = nhi;
+      }
+    }
+  };
+  snapAxis('l', 'r', [0, W]);
+  snapAxis('t', 'b', [0]);
+  const H = Math.max(...rects.map((r) => r.b));
+
+  // 2. Grow into gaps (never into another widget)
+  for (let pass = 0; pass < 3; pass++) {
+    for (const a of rects) {
+      const others = rects.filter((o) => o !== a);
+      a.r = Math.min(W, ...others.filter((o) => overlapY(a, o) && o.l >= a.r - 0.5).map((o) => o.l));
+      a.b = Math.min(H, ...others.filter((o) => overlapX(a, o) && o.t >= a.b - 0.5).map((o) => o.t));
+      a.l = Math.max(0, ...others.filter((o) => overlapY(a, o) && o.r <= a.l + 0.5).map((o) => o.r));
+      a.t = Math.max(0, ...others.filter((o) => overlapX(a, o) && o.b <= a.t + 0.5).map((o) => o.b));
+    }
+  }
+
+  if (isTiling()) return toTiles();
+
+  // Fallback: rebuild as a split tree from the lined-up rects
+  const norm = rects.map((r) => ({ id: r.id, x: r.l / W, y: r.t / H, w: (r.r - r.l) / W, h: (r.b - r.t) / H }));
+  const tree = buildDwindleFromRects(norm);
+  return computePixelBspRects(tree, { x: 0, y: 0, w: 1, h: Math.max(Math.round(H), getBspMinSize(tree).minH) });
 }
 
 export function rectsOverlap(a, b) {

@@ -11,6 +11,11 @@ import { initWeather } from './weather.js';
 import { initCalendar } from './calendar.js';
 import { initAnalogClock } from './analog-clock.js';
 import { initCountdown } from './countdown.js';
+import { initDayNight } from './daynight.js';
+import { initWorldClock } from './worldclock.js';
+import { initYearProgress } from './yearprogress.js';
+import { initMoon } from './moon.js';
+import { initBattery } from './battery.js';
 
 // Note: Intentionally do NOT call .focus() on any input on load.
 // This ensures Ctrl+N / Ctrl+T keeps the cursor in the browser's URL bar.
@@ -29,4 +34,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   initCalendar();
   initAnalogClock();
   initCountdown();
+  initDayNight();
+  initWorldClock();
+  initYearProgress();
+  initMoon();
+  initBattery();
 });

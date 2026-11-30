@@ -19,6 +19,14 @@ function formatDuration(sec) {
   return remM > 0 ? `${h}h ${remM}m` : `${h}h`;
 }
 
+// Chrome stores icons per visited page, and the tracker drops "www." from
+// domains, so https://google.com finds nothing (the real page was
+// https://www.google.com/...). Use the recorded page when there is one; older
+// entries fall back to the bare domain until the site is visited again.
+function iconPageFor(item) {
+  return item.page || `https://${item.domain}/`;
+}
+
 export function initActivity() {
   const listEl = document.getElementById('activity-list');
   const tfGroup = document.getElementById('activity-timeframe');
@@ -75,9 +83,15 @@ export function initActivity() {
     for (const [dayKey, domains] of Object.entries(log)) {
       if (timeframe !== 'all' && !allowedDays.has(dayKey)) continue;
       for (const [domain, stats] of Object.entries(domains || {})) {
-        if (!agg[domain]) agg[domain] = { domain, timeSec: 0, visits: 0 };
-        agg[domain].timeSec += stats.timeSec || 0;
-        agg[domain].visits += stats.visits || 0;
+        if (!agg[domain]) agg[domain] = { domain, timeSec: 0, visits: 0, page: '', pageAt: 0 };
+        const a = agg[domain];
+        a.timeSec += stats.timeSec || 0;
+        a.visits += stats.visits || 0;
+        // Keep the most recently visited real page (used to look up the icon)
+        if (stats.page && (stats.lastVisit || 0) >= a.pageAt) {
+          a.page = stats.page;
+          a.pageAt = stats.lastVisit || 0;
+        }
       }
     }
 
@@ -99,7 +113,7 @@ export function initActivity() {
       .map((item) => {
         const val = sortBy === 'visits' ? item.visits : item.timeSec;
         const pct = val > 0 ? Math.max(4, Math.round((val / maxVal) * 100)) : 0;
-        const fav = getFaviconUrl(`https://${item.domain}`);
+        const fav = getFaviconUrl(iconPageFor(item));
         const visitLabel = `${item.visits} visit${item.visits === 1 ? '' : 's'}`;
         return `
           <div class="activity-row">
