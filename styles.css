@@ -3941,3 +3941,229 @@ body::-webkit-scrollbar-thumb:hover {
 .moon-card[data-moon-tier="sm"] .moon-body { gap: 10px; }
 
 .worldclock-card .widget-title { white-space: nowrap; }
+
+/* ==========================================================================
+   Daily Rituals Widget (checklist that resets every day)
+   ========================================================================== */
+.dl-body { gap: 10px; }
+
+.dl-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.dl-ring {
+  position: relative;
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+}
+.dl-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.dl-ring circle { fill: none; stroke-width: 6; }
+.dl-ring-track { stroke: var(--surface-hover); }
+.dl-ring-fill {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.55s cubic-bezier(0.3, 1.3, 0.5, 1), stroke 0.3s ease;
+}
+.dailies-card[data-dl-perfect] .dl-ring-fill {
+  stroke: var(--success);
+  filter: drop-shadow(0 0 5px color-mix(in srgb, var(--success) 70%, transparent));
+}
+.dl-ring-num {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+.dl-ring-num small { font-size: 0.6rem; font-weight: 600; color: var(--text-secondary); margin-left: 1px; }
+
+.dl-summary { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.dl-day { font-size: 0.95rem; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dailies-card[data-dl-perfect] .dl-day { color: var(--success); }
+.dl-status { font-size: 0.78rem; color: var(--text-primary); opacity: 0.85; }
+.dl-sub { font-size: 0.7rem; color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.dl-streak { color: var(--warning); font-weight: 600; }
+
+.dl-list {
+  list-style: none;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-right: 3px;
+}
+
+.dl-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 9px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.2s ease, opacity 0.2s ease;
+}
+.dl-item:hover { background: var(--surface-hover); }
+.dl-item.off { opacity: 0.5; cursor: default; }
+.dl-item.editing { cursor: default; flex-wrap: wrap; gap: 6px; }
+
+.dl-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  padding: 0;
+  font-size: 0.72rem;
+  line-height: 1;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.dl-check:disabled { cursor: default; border-style: dashed; }
+.dl-check-mark { filter: grayscale(0.4); opacity: 0.85; }
+.dl-item.done .dl-check {
+  background: var(--success);
+  border-color: var(--success);
+  animation: dl-pop 0.35s ease;
+}
+.dl-item.done .dl-check-mark { filter: none; opacity: 1; }
+.dl-item.done .dl-check-mark:empty::after {
+  content: '✓';
+  color: #061018;
+  font-weight: 800;
+}
+
+@keyframes dl-pop {
+  0% { transform: scale(0.7); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+.dl-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.82rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+.dl-item.done .dl-text { color: var(--text-secondary); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--text-secondary) 60%, transparent); }
+.dl-off-tag {
+  font-style: normal;
+  font-size: 0.64rem;
+  color: var(--text-secondary);
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px dashed var(--card-border-hover);
+}
+
+.dl-tstreak {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--warning);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dl-week { display: inline-flex; gap: 3px; flex-shrink: 0; }
+.dl-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--surface-hover);
+}
+.dl-dot.done { background: var(--success); }
+.dl-dot.miss { background: color-mix(in srgb, var(--danger) 55%, transparent); }
+.dl-dot.off { background: transparent; box-shadow: inset 0 0 0 1px var(--card-border-hover); }
+.dl-dot.today { background: transparent; box-shadow: inset 0 0 0 1.5px var(--accent); }
+
+.dl-form { display: flex; gap: 7px; flex-shrink: 0; }
+.dl-form .input-glass { flex: 1; min-width: 0; }
+
+/* Edit mode */
+.dl-edit-text { flex: 1 1 100%; padding: 4px 8px; font-size: 0.8rem; }
+.dl-days { display: inline-flex; gap: 3px; }
+.dl-daychip {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.62rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+.dl-daychip.on {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+.dl-move { display: inline-flex; gap: 2px; margin-left: auto; }
+.dl-icon-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.78rem;
+  padding: 2px 5px;
+  border-radius: 6px;
+}
+.dl-icon-btn:hover { color: var(--text-primary); background: var(--surface-hover); }
+.dl-icon-btn.danger:hover { color: var(--danger); }
+
+/* Empty state */
+.dl-empty { display: flex; flex-direction: column; gap: 8px; margin: auto 0; }
+.dl-empty-title { font-size: 0.95rem; font-weight: 650; }
+.dl-suggest { display: flex; flex-wrap: wrap; gap: 5px; }
+
+/* Celebration sparks */
+.dl-spark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: dl-spark 0.8s ease-out forwards;
+}
+@keyframes dl-spark {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-item.done .dl-check, .dl-spark { animation: none; }
+  .dl-ring-fill { transition: none; }
+}
+
+/* Size tiers: xs = ring only · sm = ring + list · md = + add form · lg = + 7-day trail */
+.dailies-card:not([data-dl-tier="lg"]) .dl-week,
+.dailies-card[data-dl-tier="sm"] .dl-form,
+.dailies-card[data-dl-tier="sm"] .dl-sub,
+.dailies-card[data-dl-tier="xs"] .dl-list,
+.dailies-card[data-dl-tier="xs"] .dl-form,
+.dailies-card[data-dl-tier="xs"] .dl-sub { display: none; }
+.dailies-card[data-dl-tier="xs"] .dl-ring { width: 46px; height: 46px; }
+.dailies-card[data-dl-tier="xs"] .widget-header { margin-bottom: 4px; }
+.dailies-card[data-dl-tier="xs"] { padding: 8px 12px; }

@@ -3,6 +3,7 @@ import { initBookmarks } from './bookmarks.js';
 import { initActivity } from './activity.js';
 import { initNotes } from './notes.js';
 import { initTodos } from './todos.js';
+import { initDailies } from './dailies.js';
 import { initPhoto } from './photo.js';
 import { initCustomizer } from './customizer.js';
 import { initQuickLinks } from './quicklinks.js';
@@ -27,6 +28,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   initActivity();
   initNotes();
   initTodos();
+  initDailies();
   initPhoto();
   initQuickLinks();
   initSearch();

@@ -18,7 +18,7 @@ A customizable, local-first New Tab dashboard extension inspired by **Hyprland**
 
 HyprTab currently includes **18+ customizable widgets** — and more widgets can be added in the future:
 
-- **Browsing & Productivity:** Bookmarks, Search Bar (web, AI, and platform search), Quick Links, Browser Activity (visit & time tracking), Notes, and To-Do List.
+- **Browsing & Productivity:** Bookmarks, Search Bar (web, AI, and platform search), Quick Links, Browser Activity (visit & time tracking), Notes, To-Do List, and Daily Rituals (a checklist that resets every midnight, with streaks).
 - **Time & Planning:** Clock, Analog Clock, World Clock, Calendar, Year Progress, and Countdown.
 - **Weather, World & Media:** Weather (no API key needed), Moon Phase, Day & Night world map, and Photo Frame.
 - **Device & System:** System monitor (CPU, RAM, thermal) and Battery & Network.

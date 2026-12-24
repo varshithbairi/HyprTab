@@ -19,7 +19,8 @@ export const WORKSPACE_IDS = [
   'battery',
   'activity',
   'notes',
-  'todos'
+  'todos',
+  'dailies'
 ];
 
 export const WIDGET_LABELS = {
@@ -40,7 +41,8 @@ export const WIDGET_LABELS = {
   battery: 'Battery & Network',
   activity: 'Browser Activity',
   notes: 'Notes',
-  todos: 'To-Do List'
+  todos: 'To-Do List',
+  dailies: 'Daily Rituals'
 };
 
 // Free Canvas minimums in pixels. Free mode has no grid: widgets can sit and be
@@ -71,7 +73,8 @@ export const TILE_LIMITS = {
   battery: { minW: 0.07, minH: 64 },
   activity: { minW: 0.20, minH: 160 },
   notes: { minW: 0.12, minH: 128 },
-  todos: { minW: 0.12, minH: 140 }
+  todos: { minW: 0.12, minH: 140 },
+  dailies: { minW: 0.1, minH: 90 }
 };
 
 export const LAYOUT_VERSION = 11;
@@ -121,7 +124,8 @@ export const LAYOUT_PRESETS = [
       todos: { x: 0.4984831686638174, y: 444, w: 0.25854936134015427, h: 331 },
       worldmap: { x: 0.7570325300039716, y: 444, w: 0.24296746999602833, h: 237 },
       moon: { x: 0, y: 489, w: 0.2054605591449759, h: 165 },
-      notes: { x: 0, y: 654, w: 0.4984831686638174, h: 366 },
+      notes: { x: 0, y: 654, w: 0.24, h: 366 },
+      dailies: { x: 0.24, y: 654, w: 0.2584831686638174, h: 366 },
       countdown: { x: 0.7570325300039716, y: 681, w: 0.24296746999602833, h: 339 },
       photo: { x: 0.4984831686638174, y: 775, w: 0.25854936134015427, h: 245 }
     }
@@ -148,7 +152,8 @@ export const LAYOUT_PRESETS = [
       activity: { x: 0, y: 731, w: 0.43, h: 396 },
       notes: { x: 0.43, y: 731, w: 0.32, h: 396 },
       todos: { x: 0.75, y: 731, w: 0.25000000000000006, h: 396 },
-      countdown: { x: 0, y: 1127, w: 0.6194153401072929, h: 401 },
+      countdown: { x: 0, y: 1127, w: 0.33, h: 401 },
+      dailies: { x: 0.33, y: 1127, w: 0.2894153401072929, h: 401 },
       yearprogress: { x: 0.6194153401072929, y: 1127, w: 0.38058465989270707, h: 113 },
       photo: { x: 0.6194153401072929, y: 1240, w: 0.38058465989270707, h: 288 }
     }
@@ -156,21 +161,21 @@ export const LAYOUT_PRESETS = [
   {
     id: 'essentials',
     name: 'Essentials',
-    description: 'Clock, weather, calendar, links, notes and to-dos',
+    description: 'Clock, weather, calendar, links, notes, to-dos and daily rituals',
     rows: [
       { h: 96, tiles: [['bookmarks', 0.64], ['search', 0.36]] },
       { h: 250, tiles: [['clock', 0.22], ['weather', 0.3], ['calendar', 0.2], ['quicklinks', 0.28]] },
-      { h: 360, tiles: [['notes', 0.55], ['todos', 0.45]] }
+      { h: 360, tiles: [['notes', 0.4], ['todos', 0.3], ['dailies', 0.3]] }
     ]
   },
   {
     id: 'focus',
     name: 'Focus',
-    description: 'Countdown, year progress, to-dos and notes for study',
+    description: 'Countdown, year progress, to-dos, rituals and notes for study',
     rows: [
       { h: 96, tiles: [['bookmarks', 0.6], ['search', 0.4]] },
       { h: 250, tiles: [['clock', 0.22], ['countdown', 0.26], ['calendar', 0.2], ['yearprogress', 0.32]] },
-      { h: 380, tiles: [['todos', 0.34], ['notes', 0.42], ['quicklinks', 0.24]] }
+      { h: 380, tiles: [['todos', 0.26], ['dailies', 0.26], ['notes', 0.3], ['quicklinks', 0.18]] }
     ]
   },
   {
@@ -191,7 +196,8 @@ export const WIDGET_FULL_SIZE = {
   bookmarks: [300, 88], search: [300, 88], clock: [230, 200], analog: [170, 200], weather: [362, 236],
   calendar: [230, 240], telemetry: [300, 200], worldclock: [240, 220], quicklinks: [300, 180],
   photo: [260, 240], countdown: [280, 230], worldmap: [350, 240], yearprogress: [220, 170],
-  moon: [260, 150], battery: [210, 150], activity: [300, 300], notes: [280, 280], todos: [260, 280]
+  moon: [260, 150], battery: [210, 150], activity: [300, 300], notes: [280, 280], todos: [260, 280],
+  dailies: [300, 300]
 };
 const PRESET_GAP = TILE_GAP; // gap between cards
 
